@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ReviewRani | Better ratings at every location</title>
-<meta name="description" content="Better ratings at every location. See how each branch is really doing, what your customers love, what annoys them, and which branch needs your attention today.">
+<title>ReviewRani | Win back lost revenue</title>
+<meta name="description" content="Win back lost revenue. Find where you lose customers, what to fix first and where competitors beat you.">
 <link rel="icon" type="image/png" href="reviewrani-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1101,7 +1101,216 @@ footer .bottom nav { display: flex; gap: 18px; }
   .board .hd2 span:nth-child(4), .board .cr .rv { display: none; }
   .board { padding: 16px; }
 }
+
+/* ==========================================================================
+   Scroll story (x-*). Copy from the senior team's artifact, motion built here.
+   JS writes --t (a scene copy's entry, 0 to 1) and moves the dots; CSS does the rest.
+   ========================================================================== */
+section[hidden], .seam-wrap[hidden] { display: none !important; }
+:root { --amb: #f6b83c; --nav7: #14304f; }
+.x-bar { position: fixed; z-index: 90; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #6d4fd0, #2f63b8 40%, #17b3a3); transform-origin: 0 0; transform: scaleX(0); pointer-events: none; }
+.am { color: #ffd27a; } .gr { color: #6fe0c0; } .rd { color: var(--red); }
+.x-soft { background: var(--soft); }
+.x-w { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .x-split .x-w { opacity: 0; transform: translateY(.7em) rotate(4deg); transform-origin: 0 100%; transition: opacity .7s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i) * 70ms); }
+  .js .x-split.in .x-w { opacity: 1; transform: none; }
+}
+/* hero */
+.x-hero { padding-bottom: 0; }
+.x-hero .wrap { position: relative; z-index: 1; }
+.x-tiltin { width: 100%; perspective: 1400px; }
+.x-tiltin .shot { padding-bottom: clamp(40px, 5vw, 70px); }
+.x-tiltin .thumb, .x-tiltin iframe { transform: rotateX(calc((1 - var(--p, 1)) * 26deg)) scale(calc(.86 + var(--p, 1) * .14)); transform-origin: 50% 100%; will-change: transform; }
+.x-float { position: absolute; inset: 0; pointer-events: none; }
+.x-float span { position: absolute; padding: 10px 16px; border-radius: 30px; background: #fff; color: var(--text); font-size: 14px; white-space: nowrap; box-shadow: var(--shadow-sm), 0 0 0 1px rgba(29, 62, 99, .06); will-change: transform; }
+.x-float .hot { background: #ffd27a; color: #4a3200; font-weight: 600; }
+@media (max-width: 1180px) { .x-float { display: none; } }
+.x-mq { display: grid; gap: 12px; padding-bottom: clamp(30px, 5vw, 60px); overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
+.x-mq div { display: flex; gap: 12px; width: max-content; will-change: transform; }
+.x-mq span { padding: 9px 16px; border-radius: 30px; background: var(--soft); font-size: 15px; white-space: nowrap; }
+.x-mq .hot { background: #ffd27a; color: #4a3200; font-weight: 600; }
+
+/* pinned scenes */
+.x-pin { padding: 0; }
+.x-st { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.x-st > canvas, .x-tour > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.x-cp { position: absolute; z-index: 2; left: max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); top: 50%; width: min(42%, 540px); display: grid; gap: 18px; transform: translateY(-50%) translateY(var(--y, 0px)); opacity: var(--o, 1); }
+.x-cp h2 { font-size: clamp(36px, 4.6vw, 66px); line-height: 1.05; }
+.x-cp p { font-size: clamp(17px, 1.4vw, 19px); max-width: 44ch; opacity: clamp(0, calc(var(--t, 1) * 2.4 - 1.2), 1); }
+.x-cp .x-w { opacity: clamp(0, calc(var(--t, 1) * 3 - var(--i) * .28), 1); transform: translateY(calc((1 - clamp(0, calc(var(--t, 1) * 3 - var(--i) * .28), 1)) * .6em)); }
+.x-cp.top, .x-cp.mid { left: 50%; width: min(92%, 980px); text-align: center; justify-items: center; }
+.x-cp.top { top: 11%; transform: translate(-50%, var(--y, 0px)); }
+.x-cp.mid { transform: translate(-50%, -50%) translateY(var(--y, 0px)); }
+.x-cp.mid h2 { font-size: clamp(44px, 7vw, 104px); }
+.x-fd { position: absolute; z-index: 2; left: 50%; right: max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); top: 0; bottom: 0; display: grid; place-items: center; perspective: 1200px; pointer-events: none; }
+.x-fd > * { transform: rotateY(calc((1 - var(--t, 1)) * -38deg)) translateY(calc((1 - var(--t, 1)) * 90px)) scale(calc(.85 + var(--t, 1) * .15)); opacity: var(--o, 1); }
+.x-pill { padding: 18px 28px; border-radius: 40px; background: #ffd27a; color: #4a3200; font-weight: 600; font-size: clamp(18px, 1.8vw, 25px); white-space: nowrap; box-shadow: 0 30px 60px -20px rgba(246, 184, 60, .8); }
+.x-card { width: min(100%, 440px); display: grid; gap: 14px; padding: clamp(20px, 2.2vw, 30px); border-radius: 24px; background: #fff; color: var(--text); text-align: left; font-size: 15px; line-height: 1.45; box-shadow: var(--shadow), 0 0 0 1px rgba(29, 62, 99, .07); }
+.x-card h3 { font-size: clamp(19px, 1.7vw, 23px); }
+.x-card blockquote { margin: 0; padding-left: 12px; border-left: 3px solid #ffd27a; }
+.x-tags { display: flex; gap: 8px; }
+.x-tg { justify-self: start; display: inline-block; padding: 5px 12px; border-radius: 20px; background: var(--soft); color: var(--text); font-size: 13px; font-weight: 600; }
+.x-tg.a { background: #ffefcc; color: #7a5200; }
+.x-n { display: flex; align-items: baseline; gap: 10px; }
+.x-n b { font-size: 46px; line-height: 1; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 1.2em; }
+.x-sl { display: flex; flex-wrap: wrap; gap: 7px; }
+.x-sl i { width: 16px; height: 16px; border-radius: 50%; background: #e6e9f1; transition: background .3s, transform .4s cubic-bezier(.3, 1.8, .5, 1); transform: scale(.6); }
+.x-sl i.on { background: var(--amb); transform: none; }
+.x-sl i.ok { background: #2c9c82; transform: none; }
+.x-who, .x-m { display: flex; gap: 12px; align-items: flex-start; }
+.x-who { align-items: center; padding-top: 14px; border-top: 1px solid var(--line); }
+.x-who i, .x-m i, .x-man i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e3ebf8; color: var(--ink); font-style: normal; font-weight: 600; font-size: 13px; }
+.x-m i.t { background: var(--green-s); color: #0a6e60; }
+.x-who b { display: block; color: var(--ink); } .x-m b { color: var(--ink); } .x-m em { margin-left: 8px; font-style: normal; font-size: 13px; color: #6c7288; }
+.x-m { transition: opacity .4s, transform .5s var(--ease); } .x-m.off { opacity: 0; transform: translateY(16px); }
+.x-done { position: relative; margin: 4px -30px -30px; margin-inline: calc(clamp(20px, 2.2vw, 30px) * -1); margin-bottom: calc(clamp(20px, 2.2vw, 30px) * -1); padding: 16px 30px; border-radius: 0 0 24px 24px; overflow: hidden; background: var(--soft); font-weight: 600; color: #0a6e60; }
+.x-done::before { content: ""; position: absolute; inset: 0; background: var(--green-s); transform-origin: 0 0; transform: scaleX(var(--d, 1)); }
+.x-done span { position: relative; opacity: clamp(0, calc(var(--d, 1) * 2 - .6), 1); }
+.x-wa { padding: 0; gap: 0; overflow: hidden; background: #efe7dd; }
+.x-wah { display: flex; gap: 12px; align-items: center; padding: 14px 18px; background: #fff; font-size: 13px; } .x-wah svg { width: 34px; height: 34px; } .x-wah b { display: block; color: var(--ink); font-size: 15px; }
+.x-wab { position: relative; display: grid; gap: 8px; margin: 18px 18px 0; padding: 18px; border-radius: 4px 16px 0 0; background: #fff; } .x-wab small { color: #6c7288; font-size: 13px; } .x-wab time { justify-self: end; font-size: 12px; color: #6c7288; }
+.x-wal { margin: 1px 18px 18px; padding: 14px; border-radius: 0 0 16px 16px; background: #fff; color: #0b7285; text-align: center; font-weight: 600; }
+.x-tri { position: absolute; z-index: 2; left: 0; right: 0; bottom: 9%; margin: 0; padding: 0 var(--gut); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; list-style: none; opacity: var(--o, 0); }
+.x-tri li { padding: 10px 18px 10px 12px; border-radius: 30px; background: #fff; box-shadow: var(--shadow-sm), 0 0 0 1px rgba(29, 62, 99, .07); font-weight: 500; color: var(--ink); opacity: 0; transform: translateY(24px) scale(.9); transition: .5s cubic-bezier(.3, 1.5, .5, 1); }
+.x-tri li::before { content: "✓"; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 10px; border-radius: 50%; background: #2c9c82; color: #fff; font-size: 13px; }
+.x-tri li.on { opacity: 1; transform: none; }
+.x-ill { position: absolute; z-index: 2; right: var(--gut); bottom: 20px; font-size: 13px; color: #6c7288; opacity: var(--o, 0); }
+
+/* navy sections open from a rounded card to the full width */
+.x-dark, .x-plus, .x-price { overflow: clip; }
+.x-dark { padding: 0; background: var(--ink); color: #c9d8ee; clip-path: inset(0 calc((1 - var(--k, 1)) * 7%) round calc((1 - var(--k, 1)) * 60px)); }
+.x-dark h2 { color: #fff; }
+.vfm { width: clamp(100px, 9vw, 150px); height: auto; margin-bottom: 6px; }
+.x-cause { display: grid; justify-items: center; gap: clamp(32px, 4vw, 56px); padding-block: clamp(20px, 4vw, 40px) clamp(80px, 9vw, 130px); }
+.x-cause ol { display: grid; gap: 14px; width: 100%; max-width: 1080px; margin: 0; padding: 0; list-style: none; }
+.x-cause li { display: grid; grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr); align-items: center; gap: 24px; }
+.x-cause li > b, .x-cause li > div { padding: 22px 26px; border-radius: 20px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; }
+.x-cause li > b { background: rgba(255, 210, 122, .12); color: #ffd27a; font-weight: 500; opacity: clamp(.15, calc(var(--q, 1) * 2.5), 1); transform: translateX(calc((1 - clamp(0, calc(var(--q, 1) * 2.2), 1)) * -70px)); }
+.x-cause li > i { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #ffd27a, #6fe0c0); transform-origin: 0 0; transform: scaleX(clamp(0, calc(var(--q, 1) * 2.5 - .9), 1)); }
+.x-cause li > div { background: #fff; color: var(--ink); font-weight: 600; opacity: clamp(0, calc(var(--q, 1) * 3 - 1.7), 1); transform: translateX(calc((1 - clamp(0, calc(var(--q, 1) * 3 - 1.7), 1)) * 70px)); }
+.x-cause small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: #5b6480; }
+
+/* sideways */
+.x-hz { padding: 0; }
+.x-hs { position: sticky; top: 0; height: 100vh; min-height: 600px; display: grid; align-items: center; overflow: hidden; }
+.x-ht { display: flex; gap: 28px; align-items: stretch; width: max-content; padding-inline: max(var(--gut), calc((100vw - var(--max)) / 2 + var(--gut))); will-change: transform; }
+.x-hi { width: min(620px, 78vw); align-self: center; display: grid; gap: 20px; padding-right: 50px; } .x-hi p { font-size: 19px; max-width: 42ch; }
+.x-tile { width: 430px; display: grid; gap: 12px; align-content: start; padding: 22px 22px 34px; border-radius: 30px; background: var(--soft); }
+.x-tile h3 { margin-top: 12px; padding-inline: 8px; font-size: 24px; } .x-tile p { padding-inline: 8px; }
+[data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s var(--ease), box-shadow .35s; }
+[data-tilt]:hover { box-shadow: var(--shadow); }
+.x-pic { height: 270px; border-radius: 22px; background: #fff; padding: 30px; display: grid; align-content: center; gap: 18px; }
+.x-pic.say i { height: 14px; width: var(--w); border-radius: 8px; background: #e9ecf4; }
+.x-pic.say b { justify-self: start; padding: 12px 18px; border-radius: 30px; background: #ffd27a; color: #4a3200; font-weight: 600; }
+.x-pic.vs div { display: grid; grid-template-columns: 48px 1fr 30px; gap: 12px; align-items: center; font-weight: 500; color: var(--ink); } .x-pic.vs i { height: 16px; border-radius: 10px; background: linear-gradient(90deg, #2f63b8, #17b3a3); width: var(--w); } .x-pic.vs .rv i { background: #c3cbdd; } .x-pic b { font-variant-numeric: tabular-nums; }
+.x-pic.kpi { gap: 0; } .x-pic.kpi div { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 500; font-size: 18px; } .x-pic.kpi div:last-child { border: 0; }
+.x-pic.kpi b { min-width: 58px; padding: 7px 0; border-radius: 12px; text-align: center; } .x-pic .g { background: #d9f2ea; color: #0a6e60; } .x-pic .r { background: var(--red-s); color: #b3341f; } .x-pic .y { background: #ffefcc; color: #7a5200; }
+.x-pic.drop { padding: 16px; } .x-pic.drop svg { width: 100%; overflow: visible; } .x-pic.drop path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; } .x-pic.drop text { font: 500 17px var(--font); text-anchor: middle; fill: var(--text); } .x-pic .w circle { fill: var(--amb); } .x-pic .u circle { fill: #2c9c82; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .x-tile .x-pic.say i, .js .x-tile .vs i { width: 0; transition: width 1.1s var(--ease) .2s; } .js .x-tile.in .x-pic.say i, .js .x-tile.in .vs i { width: var(--w); }
+  .js .x-tile .say b { opacity: 0; transform: scale(.5) rotate(-6deg); transition: .6s cubic-bezier(.3, 1.7, .5, 1) .7s; } .js .x-tile.in .say b { opacity: 1; transform: none; }
+  .js .x-tile .drop path { stroke-dashoffset: 1; transition: stroke-dashoffset 2s ease-in-out .2s; } .js .x-tile.in .drop path { stroke-dashoffset: 0; }
+  .js .x-tile .drop g { opacity: 0; transition: opacity .4s .9s; } .js .x-tile .drop .u { transition-delay: 1.9s; } .js .x-tile.in .drop g { opacity: 1; }
+}
+
+/* phones */
+.x-phs { position: absolute; z-index: 2; left: 50%; bottom: -70px; display: flex; gap: clamp(20px, 3vw, 44px); transform: translateX(calc(-50% + var(--x, 0px))); perspective: 1400px; }
+.x-ph { width: clamp(236px, 23vw, 300px); }
+.x-ph > div:first-child { text-align: center; margin-bottom: 14px; font-size: 14px; line-height: 1.35; } .x-ph > div:first-child b { display: block; color: var(--ink); font-size: 17px; }
+.x-ph { transform: translateY(calc((1 - var(--t, 1)) * 520px)) rotateX(calc((1 - var(--t, 1)) * -30deg)); }
+.x-gl { height: min(52vh, 480px); border: 9px solid #0f1726; border-bottom: 0; border-radius: 42px 42px 0 0; background: #efe7dd; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(20, 48, 79, .5); font-size: 13.5px; line-height: 1.4; }
+.x-gl header { display: flex; gap: 10px; align-items: center; padding: 30px 14px 10px; background: #fff; font-size: 12px; line-height: 1.25; position: relative; } .x-gl header::before { content: ""; position: absolute; left: 50%; top: 8px; width: 74px; height: 18px; margin-left: -37px; border-radius: 12px; background: #0f1726; } .x-gl header svg { width: 28px; height: 28px; } .x-gl header b { display: block; color: var(--ink); font-size: 14px; }
+.x-ms { margin: 12px 12px 0; padding: 12px; border-radius: 4px 14px 14px 14px; background: #fff; transform-origin: 0 0; transform: scale(calc(.5 + var(--m, 1) * .5)); opacity: var(--m, 1); } .x-ms b { display: block; color: var(--ink); font-size: 14.5px; line-height: 1.25; margin-bottom: 4px; } .x-ms a { display: block; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); color: #0b7285; text-align: center; font-weight: 600; }
+.x-ms.cr { box-shadow: inset 4px 0 0 var(--red); background: #fff6f4; } .x-ms.cr b { color: #b3341f; }
+@media (prefers-reduced-motion: no-preference) { .x-phs.buzz .x-gl { animation: x-bz .5s linear; } @keyframes x-bz { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-5px) rotate(-.8deg); } 40%, 80% { transform: translateX(5px) rotate(.8deg); } } }
+
+/* the 4-click demo */
+.x-tour { min-height: 100svh; display: grid; align-items: center; overflow: hidden; }
+.x-tour .wrap { position: relative; z-index: 1; width: 100%; display: grid; gap: clamp(14px, 1.6vw, 22px); padding-block: clamp(48px, 5vw, 72px); }
+.x-th, .x-tb { display: grid; } .x-th > *, .x-tb > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(26px) scale(.97); transition: opacity .35s, transform .35s, visibility 0s .35s; }
+.x-th > .on, .x-tb > .on { opacity: 1; visibility: visible; transform: none; transition: opacity .6s .2s, transform .7s var(--ease) .2s, visibility 0s; }
+.x-th > * { text-align: center; display: grid; gap: 12px; align-content: end; justify-items: center; font-size: 19px; }
+.x-tb { order: 2; min-height: 440px; align-items: center; justify-items: center; }
+.x-amb { background: #ffd27a; color: #3d2a00; } .x-amb:hover { background: #ffdc96; }
+.x-t0 { display: grid; justify-items: center; align-content: space-between; height: 440px; } .x-need { padding: 10px 18px; border-radius: 30px; background: rgba(255, 210, 122, .16); color: #ffd27a; } .x-need b { margin-right: 10px; color: #fff; }
+.x-t1 { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.x-t1 button { height: 205px; display: grid; align-content: end; justify-items: center; padding: 0 4px 6px; border: 0; border-radius: 24px; background: none; color: #c9d8ee; font: 500 15px/1.3 var(--font); cursor: pointer; transition: background .3s; } .x-t1 button:hover { background: rgba(255, 255, 255, .06); } .x-t1 .low { color: #ffd27a; font-weight: 600; }
+.x-t2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 1080px; align-items: center; }
+.x-is { display: grid; gap: 12px; justify-items: start; padding: 26px; border: 0; border-radius: 24px; background: #fff; color: var(--text); font: 400 16px/1.45 var(--font); text-align: left; cursor: pointer; } .x-is h3 { font-size: 21px; } .x-is:not(.hot) { opacity: .75; } .x-is > b { color: #2f63b8; }
+.x-man { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1.5px solid var(--line); border-radius: 16px; background: #fff; color: var(--text); font: 400 14px/1.35 var(--font); text-align: left; cursor: pointer; } .x-man b { display: block; font-size: 16px; color: var(--ink); } .x-man em { margin-left: auto; padding: 8px 16px; border-radius: 20px; background: var(--ink); color: #fff; font-style: normal; font-weight: 600; }
+.x-t3, .x-t4, .x-t5 { width: min(100%, 460px); } .x-mu { font-size: 14px; }
+.x-pad { display: grid; gap: 14px; padding: 16px; border-radius: 16px; background: var(--soft); font-size: 17px; color: var(--ink); } .x-pad p { min-height: 4.6em; } .x-pad .btn { justify-self: end; }
+.x-car { display: inline-block; width: 2px; height: 1.1em; vertical-align: -.2em; background: #2f63b8; }
+.x-chat { gap: 7px; font-size: 14px; line-height: 1.35; padding-block: 16px; } .x-t6 blockquote.x-card { display: block; border: 0; } .x-chat > * { transition: opacity .4s, transform .5s cubic-bezier(.3, 1.4, .5, 1); } .x-chat > .off { opacity: 0; transform: translateY(14px) scale(.96); }
+.x-chat > div { justify-self: start; max-width: 88%; padding: 10px 14px; border-radius: 4px 16px 16px; background: var(--soft); color: var(--ink); } .x-chat > .me { justify-self: end; border-radius: 16px 4px 16px 16px; background: #dff5ea; } .x-chat small { display: block; font-size: 12px; color: #5b6480; } .x-chat .dy { justify-self: center; font-size: 12px; color: #6c7288; }
+.x-chat .wk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .x-chat .wk span { padding: 8px 10px; border-radius: 12px; background: var(--green-s); color: #0a6e60; font-size: 13px; } .x-chat b { display: block; } .x-chat .ok { color: #0a6e60; }
+.x-t6 { display: grid; justify-items: center; gap: 20px; } .x-up { text-align: center; color: #fff; } .x-up small { display: block; font-size: 19px; } .x-up b { display: block; font-size: clamp(84px, 10vw, 140px); line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.x-tf { order: 1; min-height: 44px; display: flex; justify-content: center; align-items: center; gap: 16px; font-size: 15px; } .x-dots { display: flex; gap: 6px; } .x-dots i { width: 26px; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, .2); transition: background .3s; } .x-dots .on { background: #ffd27a; }
+.x-tf > * { white-space: nowrap; } [data-at="6"] .x-dots { display: none; }
+.x-tf button { padding: 10px 16px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 30px; background: none; color: #fff; font: 500 15px var(--font); cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .x-tb .hot, .x-t0 .btn, .x-t1 .low { animation: x-pu 1.8s ease-out infinite; } @keyframes x-pu { 0% { box-shadow: 0 0 0 0 rgba(255, 210, 122, .65); } 80%, 100% { box-shadow: 0 0 0 20px rgba(255, 210, 122, 0); } }
+  .x-nope { animation: x-no .4s !important; } @keyframes x-no { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } } .x-car { animation: x-bl 1s steps(2) infinite; } @keyframes x-bl { 50% { opacity: 0; } }
+}
+
+/* ReviewRani+ */
+.x-p1 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); align-items: center; } .x-pc { display: grid; gap: 18px; } .x-pc .tag { background: #fff; color: #2f63b8; }
+.x-job { position: relative; display: grid; justify-items: center; padding: 40px 0 70px; } .x-job .x-card { position: relative; }
+.x-acts { display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; border-top: 1px solid var(--line); padding-top: 14px; } .x-acts > div { grid-area: 1 / 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 72px; opacity: 0; transform: translateX(40px); transition: .45s var(--ease); } .x-acts > .on { opacity: 1; transform: none; } .x-acts > .gone { transform: translateX(-40px); } .x-acts b { display: block; color: var(--ink); } .x-acts em { flex: none; padding: 9px 16px; border-radius: 20px; background: var(--ink); color: #fff; font-style: normal; font-weight: 600; transition: transform .15s; } .x-job.tap .on em { transform: scale(.88); } .x-acts .fin b { color: #0a6e60; }
+.x-hand { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; pointer-events: none; transform: translate(var(--hx, 60px), var(--hy, 60px)); transition: transform .9s cubic-bezier(.5, 0, .2, 1); } .x-hand svg { width: 24px; } .x-hand path { fill: #fff; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; } .x-hand b { margin: 20px 0 0 -4px; padding: 5px 12px; border-radius: 4px 14px 14px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: var(--shadow-sm); } .x-hand.am path { fill: #ffd27a; } .x-hand.am b { background: #ffd27a; color: #3d2a00; }
+.x-climb { position: relative; margin-block: clamp(60px, 8vw, 110px); padding: clamp(28px, 4vw, 56px); min-height: clamp(320px, 36vw, 460px); border-radius: 36px; background: #fff; overflow: hidden; box-shadow: var(--shadow-sm); } .x-climb > div { position: relative; display: grid; gap: 12px; max-width: 520px; } .x-climb svg { position: absolute; inset: auto 0 0; width: 100%; height: 78%; clip-path: inset(-20px calc((1 - var(--c, 1)) * 100%) 0 0); } .x-climb .ln { fill: none; stroke: #17b3a3; stroke-width: 5; vector-effect: non-scaling-stroke; } .x-climb .ar { fill: rgba(23, 179, 163, .12); }
+.x-sh { margin-bottom: clamp(28px, 4vw, 48px); }
+.x-six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; } .x-six li { display: grid; gap: 4px; padding: 26px; border-radius: 26px; background: #fff; } .x-six b { color: var(--ink); font-size: 20px; } .x-six > li > i { height: 86px; margin-bottom: 12px; display: flex; align-items: flex-end; gap: 7px; font-style: normal; } .x-six u { text-decoration: none; }
+.g1 u { width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 50% 36%, #fff 22%, transparent 23%), radial-gradient(circle at 50% 100%, #fff 40%, transparent 41%), var(--g-d); } .g2 { flex-wrap: wrap; align-content: flex-end; width: 130px; } .g2 u { width: 24px; height: 24px; border-radius: 50%; background: var(--amb); } .g3 { flex-direction: column; align-items: stretch !important; justify-content: flex-end; } .g3 u { height: 10px; border-radius: 8px; background: linear-gradient(90deg, #2f63b8, #17b3a3); width: 90%; } .g3 u:nth-child(2) { width: 58%; } .g3 u:nth-child(3) { width: 74%; } .g4 svg { height: 100%; max-width: 100%; } .g4 path { fill: none; stroke: #17b3a3; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; } .g4 path + path { stroke: #c3cbdd; } .g5 u { width: 20px; height: 40%; border-radius: 6px; background: #5b8fd9; transform-origin: 0 100%; } .g5 u:nth-child(2) { height: 62%; } .g5 u:nth-child(3) { height: 50%; } .g5 u:nth-child(4) { height: 80%; } .g5 u:nth-child(5) { height: 100%; background: #2f63b8; } .g6 u { font-size: 36px; line-height: 1; color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .g2 u { animation: x-g2 4s infinite; } @keyframes x-g2 { 0%, 25% { background: var(--amb); transform: none; } 32% { transform: scale(1.25); } 40%, 90% { background: #2c9c82; transform: none; } } .g2 u:nth-child(2n) { animation-delay: .25s; } .g2 u:nth-child(3n) { animation-delay: .5s; } .g2 u:nth-child(4n) { animation-delay: .75s; }
+  .g1 u { animation: x-g1 2.4s ease-in-out infinite; } @keyframes x-g1 { 50% { transform: translateY(-7px); box-shadow: 0 14px 20px -10px rgba(47, 99, 184, .5); } }
+  .g3 u { animation: x-g3 3.4s ease-in-out infinite alternate; } .g3 u:nth-child(2) { animation-delay: -1s; } .g3 u:nth-child(3) { animation-delay: -2s; } @keyframes x-g3 { from { width: 35%; } }
+  .g4 path { animation: x-g4 3.6s ease-in-out infinite; } @keyframes x-g4 { 0% { stroke-dashoffset: 1; } 55%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+  .g5 u { animation: x-g5 2.6s ease-in-out infinite alternate; } .g5 u:nth-child(2n) { animation-delay: -1.3s; } @keyframes x-g5 { from { transform: scaleY(.55); } }
+  .g6 u { animation: x-g6 2.6s infinite; } .g6 u:nth-child(2) { animation-delay: .12s; } .g6 u:nth-child(3) { animation-delay: .24s; } .g6 u:nth-child(4) { animation-delay: .36s; } .g6 u:nth-child(5) { animation-delay: .48s; } @keyframes x-g6 { 0% { transform: none; } 12% { transform: translateY(-12px) rotate(20deg) scale(1.15); } 26%, 100% { transform: none; } }
+}
+
+/* pricing */
+.x-pg { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; }
+.x-own, .x-with { position: relative; display: grid; align-content: start; justify-items: start; gap: 14px; padding: clamp(24px, 3.6vw, 52px); border-radius: 36px; } .x-own { box-shadow: var(--shadow), 0 0 0 1px rgba(29, 62, 99, .07); background: #fff; } .x-with { background: var(--ink); color: #c9d8ee; overflow: hidden; align-content: center; } .x-with > *:not(canvas) { position: relative; } .x-with canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .x-with h2 { color: #fff; } .x-pg h2 { font-size: clamp(28px, 3vw, 42px); } .x-with h3 { color: #ffd27a; }
+.x-sum { height: 1.15em; font-size: clamp(44px, 5.4vw, 80px); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; } .x-with .x-sum { color: #fff; height: auto; font-size: clamp(38px, 4.2vw, 62px); }
+#x-od { display: flex; height: 1.15em; overflow: hidden; } #x-od span { display: block; transition: transform .6s cubic-bezier(.2, .9, .2, 1); } #x-od span i { display: block; height: 1.15em; font-style: normal; }
+.x-rg { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 10px; color: var(--ink); font-weight: 500; } .x-rg output { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; } .x-rg input { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; accent-color: #2f63b8; cursor: grab; }
+.x-pins { display: flex; flex-wrap: wrap; gap: 5px; height: 38px; } .x-pins i { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #2f63b8, #17b3a3); transform: scale(0); transition: transform .35s cubic-bezier(.3, 1.8, .5, 1); } .x-pins i.on { transform: none; }
+.x-own ul { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 4px 0 8px; padding: 0; list-style: none; color: var(--ink); } .x-own li::before { content: "✓"; margin-right: 10px; color: #0e9f8a; font-weight: 700; }
+.x-and { position: absolute; z-index: 2; left: 53.5%; top: 50%; width: 64px; height: 64px; margin: -32px; display: grid; place-items: center; border-radius: 50%; background: #ffd27a; color: #3d2a00; font: 500 34px/1 var(--font); box-shadow: 0 0 0 8px #fff; }
+
+/* analysis form */
+.x-cb .copy { min-height: 580px; grid-template-rows: auto auto auto 1fr; } .x-cb .copy canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; } .x-nm { align-self: end; justify-self: center; margin-top: auto; padding-top: 180px; color: #fff; font-size: 20px; font-weight: 600; text-align: center; overflow-wrap: anywhere; } .x-cb h2:focus { outline: 0; }
+.x-fm { display: grid; align-content: center; padding: clamp(24px, 4vw, 52px); } .x-fm form, .x-dlg form { display: grid; gap: 18px; } .x-fm form[hidden] { display: none; } .x-fm small { color: #6c7288; font-size: 14px; } .x-fm small button { margin-right: 10px; padding: 8px 12px; border: 0; border-radius: 20px; background: var(--soft); color: var(--ink); font: 600 14px var(--font); cursor: pointer; }
+.x-rl { display: flex; flex-wrap: wrap; gap: 8px; } .x-rl label { position: relative; cursor: pointer; } .x-rl input { position: absolute; inset: 0; opacity: 0; margin: 0; } .x-rl span { display: block; padding: 11px 16px; border: 1.5px solid var(--line); border-radius: 30px; font-size: 15px; } .x-rl input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; } .x-rl input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.x-dlg { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: clamp(24px, 4vw, 40px); border: 0; border-radius: 28px; color: var(--text); box-shadow: 0 40px 100px -20px rgba(20, 48, 79, .6); } .x-dlg::backdrop { background: rgba(20, 48, 79, .6); backdrop-filter: blur(6px); } .x-dlg h2 { font-size: 32px; padding-right: 40px; } .x-dlg > p { margin: 8px 0 20px; } .x-x { position: absolute; right: 18px; top: 18px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); font: 400 26px/1 var(--font); cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { .x-dlg[open] { animation: x-dl .5s var(--ease); } @keyframes x-dl { from { opacity: 0; transform: translateY(40px) scale(.94); } } }
+
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .x-hz { padding-block: clamp(72px, 9vw, 120px); height: auto !important; } .x-hs { position: static; height: auto; min-height: 0; overflow: visible; }
+  .x-ht { width: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; transform: none !important; } .x-hi { grid-column: 1 / -1; width: auto; padding: 0 0 20px; } .x-tile { width: auto; }
+}
+@media (max-width: 900px) {
+  .x-cp, .x-cp.top { left: 50%; top: 9%; width: calc(100% - 2 * var(--gut)); max-width: 600px; text-align: center; justify-items: center; transform: translate(-50%, var(--y, 0px)); gap: 12px; } .x-cp.mid { top: 50%; transform: translate(-50%, -50%) translateY(var(--y, 0px)); }
+  .x-cp h2 { font-size: clamp(31px, 8.4vw, 50px); } .x-cp p { font-size: 16px; line-height: 1.45; }
+  .x-fd { left: var(--gut); right: var(--gut); top: 37%; bottom: 3%; } .x-fd .x-card { padding: 18px; gap: 10px; font-size: 14px; } .x-done { margin: 2px -18px -18px; padding: 12px 18px; } .x-n b { font-size: 34px; } .x-wa.x-card { padding: 0; gap: 0; }
+  .x-hi { text-align: center; justify-items: center; }
+  .x-cause li { grid-template-columns: minmax(0, 1fr); gap: 0; justify-items: center; } .x-cause li > b, .x-cause li > div { width: 100%; text-align: center; } .x-cause li > i { width: 3px; height: 26px; transform-origin: 50% 0; transform: scaleY(clamp(0, calc(var(--q, 1) * 2.5 - .9), 1)); background: linear-gradient(#ffd27a, #6fe0c0); }
+  .x-p1, .x-pg { grid-template-columns: minmax(0, 1fr); } .x-pc { text-align: center; justify-items: center; } .x-pc .tag { justify-self: center; } .x-six { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .x-climb > div { margin-inline: auto; text-align: center; }
+  .x-and { position: relative; left: auto; top: auto; margin: -44px auto; } .x-with { justify-items: center; text-align: center; padding-block: 70px 50px; } .x-own .btn { justify-self: center; }
+  .x-cb.cbox { grid-template-columns: minmax(0, 1fr); } .x-cb .copy { min-height: 0; } .x-nm { padding-top: 130px; }
+  .x-t1 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .x-t1 button { height: 118px; font-size: 13px; } .x-t2 { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 460px; } .x-is { padding: 18px; gap: 6px; } .x-th > * { font-size: 17px; }
+}
+@media (max-width: 700px) {
+  .x-phs { left: 50%; margin-left: -128px; gap: 24px; transform: translateX(var(--x, 0px)); } .x-ph { width: 256px; }
+  .x-six li { padding: 18px; font-size: 14px; line-height: 1.4; } .x-six b { font-size: 17px; } .x-tri { bottom: 7%; font-size: 14px; } .x-ill { bottom: 8px; left: 0; right: 0; text-align: center; }
+  .x-hand b { font-size: 12px; } .x-own ul { grid-template-columns: minmax(0, 1fr); } .x-pins { height: 46px; } .x-pins i { width: 11px; height: 11px; }
+}
 </style>
+<noscript><style>.x-pin .x-st{position:static;height:auto;overflow:visible;display:grid;gap:56px;padding:72px var(--gut)}.x-pin canvas,.x-ill,.x-float,.x-tf{display:none}.x-cp,.x-cp.top,.x-cp.mid,.x-fd,.x-phs,.x-tri{position:static;width:auto;transform:none;text-align:left;opacity:1}.x-phs{flex-wrap:wrap}.x-tri li{opacity:1;transform:none}.x-th>*,.x-tb>*{grid-area:auto;opacity:1;visibility:visible;transform:none}</style></noscript>
 </head>
 <body>
 
@@ -1121,19 +1330,21 @@ footer .bottom nav { display: flex; gap: 18px; }
   <div class="wrap">
     <a class="brand" href="#top"><img src="reviewrani-logo.png" width="195" height="74" alt="ReviewRani"></a>
     <nav aria-label="Sections">
-      <a href="#features">Product</a>
-      <a href="#scale">Multi-location</a>
-      <a href="#contact">Contact</a>
+      <a href="#hold">Product</a>
+      <a href="#team">ReviewRani+</a>
+      <a href="#dealerships">Dealerships</a>
+      <a href="#pricing">Pricing</a>
     </nav>
     <!-- TODO: point Sign in at the live V2 dashboard login -->
     <a class="signin" href="#" data-signin>Sign in</a>
-    <a class="btn" href="#contact" data-interest="demo">Book a Demo</a>
+    <a class="btn" href="#contact">Get a free analysis</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
   </div>
   <div class="sheet" id="sheet">
-    <a href="#features">Product</a>
-    <a href="#scale">Multi-location</a>
-    <a href="#contact">Contact</a>
+    <a href="#hold">Product</a>
+    <a href="#team">ReviewRani+</a>
+    <a href="#dealerships">Dealerships</a>
+    <a href="#pricing">Pricing</a>
     <a href="#" data-signin>Sign in</a>
   </div>
 </header>
@@ -1141,26 +1352,114 @@ footer .bottom nav { display: flex; gap: 18px; }
 <main id="top">
 
 <!-- 1 · HERO -->
-<section class="hero" id="hero-sec" aria-labelledby="h-hero">
+<section class="hero x-hero" id="hero-sec" aria-labelledby="h-hero">
+  <div class="x-float" id="x-float" aria-hidden="true"></div>
   <div class="wrap">
-    <h1 id="h-hero" data-rv>Better ratings at every location.<br><span class="gt">Not just on average.</span></h1>
-    <p class="sub" data-rv style="--d:.1s">See how each branch is really doing, what your customers love, what annoys them, and which branch needs your attention today.</p>
-    <div class="btns" data-rv style="--d:.2s">
-      <a class="btn" href="#contact" data-interest="demo">Book a Demo <span class="ar">→</span></a>
-      <a class="btn ghost" href="#features">Explore the product</a>
+    <h1 id="h-hero" class="x-split">Win back <span class="gt">lost revenue</span></h1>
+    <p class="sub" data-rv style="--d:.35s">Find where you lose customers, what to fix first and where competitors beat you.</p>
+    <div class="btns" data-rv style="--d:.5s">
+      <a class="btn" href="#contact" data-mag>Get a free analysis <span class="ar">→</span></a>
+      <button class="btn ghost" type="button" data-sales="start" data-mag>Get started</button>
     </div>
+    <div class="x-tiltin" id="x-tiltin">
+      <div class="shot" data-rv style="--d:.6s">
+        <button class="thumb" type="button" data-video aria-label="Watch the ReviewRani intro video">
+          <img src="v2-img/intro-thumb.jpg" width="1280" height="720" alt="" fetchpriority="high">
+          <span class="play" aria-hidden="true"><i></i></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="x-mq" id="x-mq" aria-hidden="true"></div>
+</section>
 
-    <div class="shot" data-rv style="--d:.3s">
-      <button class="thumb" type="button" data-video aria-label="Watch the ReviewRani intro video">
-        <img src="v2-img/intro-thumb.jpg" width="1280" height="720" alt="" fetchpriority="high">
-        <span class="play" aria-hidden="true"><i></i></span>
-      </button>
-    </div>
+<!-- 2 · STORY: one complaint, from review to revenue. One pinned scene; every dot is a review (see pin() in the script) -->
+<section class="x-pin" id="story" aria-label="How one complaint turns into revenue">
+  <div class="x-st">
+    <canvas aria-hidden="true"></canvas>
+    <div class="x-cp"><h2>One customer <span class="gt">wrote this on Google.</span></h2></div>
+    <div class="x-cp"><h2>It’s easy to miss <span class="gt">among thousands.</span></h2></div>
+    <div class="x-cp"><h2>Then 13 more <span class="gt">say the same thing.</span></h2></div>
+    <div class="x-cp"><h2>Now it’s one issue <span class="gt">you can fix.</span></h2><p>ReviewRani reads every review and groups what customers repeat, so you know what to fix first.</p></div>
+    <div class="x-cp"><h2>Neha hears about it <span class="gt">on WhatsApp.</span></h2><p>The cluster manager raises it with the service manager who can fix it, with the facts and one clear question.</p></div>
+    <div class="x-cp"><h2>The cause <span class="gt">gets fixed.</span></h2><p>The issue closes when the cluster manager marks it done, or by itself when customers stop mentioning it.</p></div>
+    <div class="x-cp"><h2>And your rating <span class="gt">climbs.</span></h2><p>Fewer complaints, more five-star reviews, and a better number for the next customer to see.</p></div>
+    <div class="x-cp top"><h2>And so does <span class="gt">your revenue.</span></h2><p>This is one location, once its problems get fixed.</p><p class="sr">In this picture, revenue climbs from ₹4 lakh to ₹10 lakh+.</p></div>
+    <div class="x-cp top"><h2>Now imagine this <span class="gt">at all your locations.</span></h2></div>
+    <div class="x-cp top"><h2>And revenue <span class="gt">keeps growing.</span></h2><p class="sr">In this picture of 10 locations, it climbs to ₹1 Cr+.</p></div>
+
+    <div class="x-fd" data-a="0" data-b="0" id="x-one"><span class="x-pill">Third visit, same brake noise.</span></div>
+    <div class="x-fd" data-a="3" data-b="3"><article class="x-card" id="x-iss">
+      <div class="x-tags"><span class="x-tg a">High severity</span><span class="x-tg">Recurring</span></div>
+      <h3>Problem not fixed the first time</h3>
+      <div class="x-n"><b>14</b><span>mentions in 3 weeks, Powai</span></div><div class="x-sl"></div>
+      <blockquote>“Third visit, same brake noise.”</blockquote><blockquote>“The warning light came back a day after service.”</blockquote>
+      <div class="x-who"><i>NK</i><span><b>Neha Kulkarni</b>Powai service manager</span></div>
+    </article></div>
+    <div class="x-fd" data-a="4" data-b="4"><article class="x-card x-wa">
+      <div class="x-wah"><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>ReviewRani</b>Business account</span></div>
+      <div class="x-wab"><h3>New issue raised with you</h3><small>By Rohan Mehta, cluster manager</small><p>Problem not fixed the first time.<br>14 mentions in 3 weeks, Powai.</p><blockquote>Cars are coming back with the same problem. Can you check why?</blockquote><time>10:24</time></div>
+      <b class="x-wal">View details and reply</b>
+    </article></div>
+    <div class="x-fd" data-a="5" data-b="5"><article class="x-card" id="x-talk">
+      <h3>Problem not fixed the first time</h3>
+      <div class="x-n"><b>14</b><span>mentions in 3 weeks, Powai</span></div><div class="x-sl"></div>
+      <div class="x-m"><i>RM</i><span><b>Rohan Mehta</b><em>Cluster manager</em><br>Cars are coming back with the same problem. Can you check why?</span></div>
+      <div class="x-m"><i class="t">NK</i><span><b>Neha Kulkarni</b><em>Service manager</em><br>Two cars went out without a test drive. Every repeat repair now gets one before handover.</span></div>
+      <div class="x-done"><span>✓ Marked as resolved</span></div>
+    </article></div>
+    <ul class="x-tri" aria-hidden="true"><li>Existing customers stay</li><li>Lost ones come back</li><li>New ones choose you</li></ul>
+    <small class="x-ill" aria-hidden="true">Illustrative figures</small>
   </div>
 </section>
 
+<!-- 3 · CASE STUDY: VFM Motors -->
+<section class="x-dark" id="dealerships" aria-labelledby="h-vfm">
+  <div class="x-pin" id="proof">
+    <div class="x-st">
+      <canvas aria-hidden="true"></canvas>
+      <div class="x-cp mid"><h2>Now, a true story.</h2></div>
+      <div class="x-cp"><svg class="vfm" role="img" aria-label="VFM Motors" viewBox="0 0 90 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25.6519 0.406738C27.0767 0.482554 27.8439 0.535906 27.9535 0.569601V4.50078L25.3231 4.48393H25.2409C25.1861 4.59345 25.1039 4.7198 24.9943 4.86582L24.9121 5.00622L24.8573 5.05115L24.6107 5.46673L24.5559 5.52289L24.4189 5.76999C24.3449 5.8416 24.2723 5.9483 24.1997 6.0901L24.0901 6.25858L23.9531 6.44952L23.6517 6.91565L23.5969 7.02797C23.5229 7.11502 23.4777 7.18522 23.4599 7.24138L23.3229 7.43232L23.2407 7.57272L22.9667 7.98268L22.9393 8.03884L22.4187 8.85878L22.3639 8.91494L21.5693 10.0101C21.4597 10.194 21.0939 10.757 20.4733 11.7005L20.4185 11.7566L20.2815 11.9756L20.1445 12.2227C20.0527 12.3351 19.0841 13.7124 17.2401 16.3561H10.0065C9.45849 15.5881 9.0379 14.9872 8.74609 14.5534L7.67749 12.9079L7.37609 12.4193C7.3391 12.307 7.23909 12.1329 7.07469 11.897L6.88289 11.5938L6.80069 11.4814L6.47189 11.0209L6.28009 10.7738L6.17049 10.611L5.97869 10.3582L5.48549 9.67871L5.43069 9.56639C5.41151 9.55235 5.18409 9.17046 4.74569 8.42073C4.6539 8.27893 4.2977 7.79595 3.67709 6.97181L3.07428 6.04517L2.90988 5.79807L2.80028 5.68575L1.86868 4.34915L0 4.37161V0.738081L0.0274 0.541522H10.9107V4.37161L9.74345 4.37723L13.7603 10.4425L13.8151 10.4986L17.7607 4.27614L16.6921 4.28737V0.923408L16.7195 0.76616L16.8565 0.462898L25.5697 0.434818L25.6519 0.406738Z" fill="white"/><path d="M29.9265 0.59779H52.8275C53.196 0.561286 53.6563 0.579538 54.2084 0.65395V5.68586H47.9667C47.8201 5.72377 47.6557 5.70552 47.4735 5.6297C47.5091 5.33065 47.4913 4.99229 47.4187 4.61321H41.2975L40.9632 4.66937L40.6344 4.72553C40.5975 5.0667 40.6153 5.48088 40.6892 5.96666H45.7089V9.92592L40.9632 9.98208L40.744 10.0382V12.2509L40.7988 12.4194H43.7197V16.4348H30.48L30.2553 16.3787V12.4756C30.5142 12.4012 30.7896 12.3829 31.0828 12.4194H32.7432L32.9624 12.3633V4.78169L30.754 4.66937C30.5704 4.63287 30.3498 4.61321 30.0909 4.61321H29.9265V0.59779Z" fill="white"/><path d="M58.238 5.00621C58.2558 2.21788 58.2627 0.719817 58.2599 0.51343L67.9376 0.502198L69.4994 2.23192L69.6364 2.4004L70.3488 3.18102L70.568 3.39442L70.979 3.8437C71.0516 3.95602 71.1886 4.10484 71.39 4.28736L71.7188 4.67487L72.7326 5.75313C72.8052 5.86545 72.9052 5.97777 73.034 6.09009L73.1162 6.20241L73.7738 6.89879C73.8642 6.74997 73.993 6.59272 74.1574 6.42705L74.267 6.31473L74.3218 6.23049L74.5958 5.94969C74.6506 5.87528 74.7328 5.78121 74.8424 5.66889L75.1164 5.37125L75.1986 5.25893C75.289 5.18451 75.3904 5.0722 75.5 4.92197L75.6096 4.81526C75.6452 4.7591 75.7466 4.64679 75.911 4.47831L75.9932 4.3716L76.2672 4.0908L76.4042 3.92794L76.7056 3.59098L76.8426 3.4225L77.0344 3.23718L77.0892 3.15294L77.6372 2.56326L77.692 2.47902L78.1304 2.00728L78.1852 1.92865C78.2756 1.85424 78.377 1.74333 78.4866 1.59731L79.0072 1.03572L79.0346 0.979556C79.125 0.912164 79.2072 0.822308 79.2812 0.709989L79.473 0.51343L90.0001 0.496582V4.98936L87.1724 5.00621L87.145 5.06237V12.1666C87.2724 12.2045 87.4094 12.2143 87.556 12.1947H88.1314L88.2958 12.2227H89.8028V16.474H77.555V12.1834L79.8621 12.1947L79.8566 7.89843L75.6918 12.6439L75.637 12.672H71.4722C71.3982 12.6158 71.3256 12.5414 71.253 12.4474L70.7324 11.9195L70.705 11.8633L70.4858 11.6443C70.3762 11.5516 70.2474 11.4126 70.1022 11.2287C70.0474 11.1543 69.9652 11.0701 69.8556 10.976C69.8186 10.9577 69.7816 10.9198 69.746 10.8637C69.709 10.8454 69.672 10.8131 69.6364 10.7682C69.5994 10.7205 69.5624 10.6671 69.5268 10.6109L68.4856 9.53268C68.4308 9.49618 68.376 9.43159 68.3212 9.34174L67.8006 8.81384L67.6636 8.64536L67.1978 8.168L67.0608 8.01075V12.0823C67.1882 12.1202 67.3526 12.1385 67.554 12.1385L67.7458 12.1666H68.0472L68.102 12.1947L69.746 12.2227V16.2213L69.7186 16.3898H57.964L57.6626 16.3617V12.3351H58.4846C58.5942 12.3168 58.7216 12.307 58.8682 12.307H59.9642L60.156 12.2789V4.99498L58.238 5.00621Z" fill="white"/></svg><h2 id="h-vfm">One of the leading dealership groups in Bengaluru.</h2><p>Honda&nbsp;BigWing, Honda&nbsp;RedWing and Ducati. Rated 4.6 on average across 10&nbsp;locations.</p></div>
+      <div class="x-cp"><h2>Even at 4.6, <span class="am">152 customers said goodbye.</span></h2><p>We read all 11,642 comments from two years of VFM’s reviews. These customers wrote that they would not come back or recommend them.</p></div>
+      <div class="x-cp top"><h2>We found up to <span class="am">₹42&nbsp;lakh</span> in lost revenue.</h2></div>
+    </div>
+  </div>
+  <div class="wrap x-cause">
+    <div class="center"><h2 class="x-split">Lost to three causes, each with a fix.</h2><p data-rv>From VFM Motors’ deep-dive report.</p></div>
+    <ol id="x-fix">
+      <li><b>Bikes delivered later than promised</b><i aria-hidden="true"></i><div>One consultant per buyer, from booking to handover<small>Sales head</small></div></li>
+      <li><b>Repairs that did not fix the problem</b><i aria-hidden="true"></i><div>Every repeat repair checked before handover<small>Service head</small></div></li>
+      <li><b>Bills higher than the estimate</b><i aria-hidden="true"></i><div>Customer approves the estimate before extra work<small>Service head</small></div></li>
+    </ol>
+    <a class="btn light" href="#contact" data-mag>Get a free analysis <span class="ar">→</span></a>
+  </div>
+</section>
+
+<!-- 4 · WHAT CHANGES: scrolls sideways on desktop -->
+<section class="x-hz" id="change" aria-labelledby="h-change">
+  <div class="x-hs"><div class="x-ht">
+    <div class="x-hi"><h2 id="h-change" class="x-split">See the difference in your business <span class="gt">from the very first month.</span></h2><p data-rv>It runs on the reviews your customers already write. There is nothing for your team to set up.</p></div>
+    <article class="x-tile" data-tilt><div class="x-pic say" aria-hidden="true"><i style="--w:64%"></i><b>Third visit, same brake noise.</b><i style="--w:78%"></i><i style="--w:46%"></i></div><h3>Find where you are losing money</h3><p>The problems that send customers away, found at every location.</p></article>
+    <article class="x-tile" data-tilt><div class="x-pic vs" role="img" aria-label="On-time delivery: you 88, rival 92"><small>On-time delivery</small><div><span>You</span><i style="--w:88%"></i><b data-n="88">88</b></div><div class="rv"><span>Rival</span><i style="--w:92%"></i><b data-n="92">92</b></div></div><h3>Win back what competitors take</h3><p>Where competitors beat you, topic by topic and city by city.</p></article>
+    <article class="x-tile" data-tilt><div class="x-pic kpi" role="img" aria-label="Staff 91, delivery 58, billing 74"><div><span>Staff</span><b class="g" data-n="91">91</b></div><div><span>Delivery</span><b class="r" data-n="58">58</b></div><div><span>Billing</span><b class="y" data-n="74">74</b></div></div><h3>Get every location on your KPIs</h3><p>Your three most important KPIs, tracked in every review.</p></article>
+    <article class="x-tile" data-tilt><div class="x-pic drop" role="img" aria-label="A line dips after a warning, then climbs back up"><svg viewBox="0 0 440 170"><path pathLength="1" d="M20 60 C70 52 96 74 136 92 S210 146 262 116 S330 44 420 26"/><g class="w"><circle cx="136" cy="92" r="9"/><text x="136" y="134">Warning</text></g><g class="u"><circle cx="372" cy="40" r="9"/><text x="372" y="82">Back up</text></g></svg></div><h3>Catch a rating drop before it happens</h3><p>A warning days before Google changes your rating.</p></article>
+  </div></div>
+</section>
+
+<!-- 5 · ALERTS: who hears about it -->
+<section class="x-pin x-soft" id="alerts" aria-label="Alerts for each role">
+  <div class="x-st">
+    <canvas aria-hidden="true"></canvas>
+    <div class="x-cp mid"><h2>So who <span class="gt">needs to know?</span></h2></div>
+    <div class="x-cp top"><h2>Every problem reaches <span class="gt">the right person.</span></h2><p>ReviewRani reads every review and sends a WhatsApp alert to whoever can fix it.</p></div>
+    <div class="x-cp top"><h2>Critical issues <span class="rd">reach everyone.</span></h2><p>Fraud or a scam goes to all three at the same moment.</p></div>
+    <div class="x-phs" id="x-phs"><div class="x-ph"><div><b>Location manager</b>Andheri</div><div class="x-gl"><header><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>ReviewRani</b>Business account</span></header><div class="x-ms al"><b>You may have lost a customer</b>“Four hours for a service and nobody called. Not coming back.”<a>Reply on Google</a></div><div class="x-ms cr"><b>Critical: possible fraud at Andheri</b>“They took my booking advance in cash and gave no receipt.”</div></div></div><div class="x-ph"><div><b>Cluster manager</b>4 locations</div><div class="x-gl"><header><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>ReviewRani</b>Business account</span></header><div class="x-ms al"><b>New issue at Andheri</b>Long wait at service. 9 customers mentioned it this month.<a>Alert the manager</a></div><div class="x-ms cr"><b>Critical: possible fraud at Andheri</b>“They took my booking advance in cash and gave no receipt.”</div></div></div><div class="x-ph"><div><b>Enterprise manager</b>All 10 locations</div><div class="x-gl"><header><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>ReviewRani</b>Business account</span></header><div class="x-ms al"><b>Kurla dropped to 3.9</b>Its rating was 4.2 last month. 14 customers say their car came late.<a>See what’s wrong</a></div><div class="x-ms cr"><b>Critical: possible fraud at Andheri</b>“They took my booking advance in cash and gave no receipt.”</div></div></div></div>
+  </div>
+</section>
+
+<!-- earlier v4 sections below are kept but hidden, replaced by the story above -->
 <!-- 2 · PROBLEM -->
-<section class="why" id="why" aria-labelledby="h-why" style="padding-top:clamp(40px,5vw,72px)">
+<section hidden class="why" id="why" aria-labelledby="h-why" style="padding-top:clamp(40px,5vw,72px)">
   <div class="wrap">
     <h2 id="h-why" data-rv>One number <span class="gt">hides the real story.</span></h2>
     <div class="split" id="split">
@@ -1204,12 +1503,12 @@ footer .bottom nav { display: flex; gap: 18px; }
   </div>
 </section>
 
-<div class="seam-wrap" aria-hidden="true">
+<div hidden class="seam-wrap" aria-hidden="true">
   <svg data-fill class="seam" viewBox="0 0 1440 150" preserveAspectRatio="none"><path class="rib-track" d="M0 112 L340 13.7 L1000 136.9 L1440 39 L1440 41 L1000 143.1 L340 26.3 L0 128 Z"/><path class="rib" d="M0 112 L340 13.7 L1000 136.9 L1440 39 L1440 41 L1000 143.1 L340 26.3 L0 128 Z" fill="url(#sg)"/></svg>
 </div>
 
 <!-- 2b · FEATURE HIGHLIGHTS: each card's CTA points at that feature's own section (#f-*), to be built -->
-<section class="hl" id="features" aria-labelledby="h-hl" style="padding-top:clamp(36px,5vw,64px)">
+<section hidden class="hl" id="features" aria-labelledby="h-hl" style="padding-top:clamp(36px,5vw,64px)">
   <div class="wrap">
     <div class="center head">
       <span class="tag plain" data-rv>The product</span>
@@ -1513,7 +1812,7 @@ footer .bottom nav { display: flex; gap: 18px; }
 </section>
 
 <!-- 3b · FEATURE DEEP DIVES: one block per feature, laid out by how much it has to say; the highlight cards (#features) link here -->
-<section class="fx" id="feature-detail" aria-labelledby="h-fx">
+<section hidden class="fx" id="feature-detail" aria-labelledby="h-fx">
   <div class="wrap">
     <div class="center head">
       <span class="tag plain" data-rv>A closer look</span>
@@ -1806,58 +2105,141 @@ footer .bottom nav { display: flex; gap: 18px; }
   </div>
 </section>
 
-<div class="seam-wrap" aria-hidden="true" style="background:var(--soft)">
+<div hidden class="seam-wrap" aria-hidden="true" style="background:var(--soft)">
   <svg data-fill class="seam" viewBox="0 0 1440 150" preserveAspectRatio="none"><path d="M0 0 H1440 V40 L1000 135 L420 30 L0 110 Z" fill="#fff"/><path class="rib-track" d="M0 102 L420 24 L1000 131.9 L1440 39 L1440 41 L1000 138.1 L420 36 L0 118 Z"/><path class="rib" d="M0 102 L420 24 L1000 131.9 L1440 39 L1440 41 L1000 138.1 L420 36 L0 118 Z" fill="url(#sg)"/></svg>
 </div>
 
-<!-- 7 · FINAL CTA -->
-<section class="cta" id="contact" aria-labelledby="h-cta" style="padding-top:clamp(28px,4vw,56px)">
-  <div class="wrap">
-    <div class="cbox" data-rv>
-      <div class="copy">
-        <span class="eb">Book a Demo</span>
-        <h2 id="h-cta">See ReviewRani in action.</h2>
-        <p class="lede">Tell us a bit about your business and we’ll fix a time that works for you.</p>
-        <ul class="gets">
-          <li>A guided tour of the live dashboard</li>
-          <li>Answers to your questions about running many branches</li>
-          <li>A first look at what’s coming in V3</li>
-        </ul>
-        <div class="mini" aria-hidden="true">
-          <span class="st">4.22 <i>★</i></span>
-          <span><b>18,420 reviews</b><small>24 locations · one view</small></span>
-        </div>
+<!-- 7 · TRY IT: solve Kurla's problem in 4 clicks -->
+<section class="x-dark x-tour" id="hold" aria-labelledby="h-tour">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap" id="x-tour" data-at="0">
+    <div class="x-th" aria-live="polite">
+      <div><h2 id="h-tour">Solve your biggest problem <span class="am">in 4&nbsp;clicks.</span></h2><p>Don’t believe us? Try it for yourself.</p></div>
+      <div><h2>One location needs attention.</h2><p>Every dot is a review. Yellow is a complaint.</p></div>
+      <div><h2>What’s going wrong in Kurla?</h2><p>Its open issues, biggest first.</p></div>
+      <div><h2>Who should fix it?</h2><p>Assign it to someone at Kurla.</p></div>
+      <div><h2>Ask what happened.</h2><p>Your message is ready to send.</p></div>
+      <div><h2>Your team takes over.</h2><p>They get it on WhatsApp and reply here.</p></div>
+      <div><h2>Problem solved. <span class="gr">Rating up.</span></h2><p>Customers know when their car is coming. Three months later, Kurla is up from 3.9 to 4.1.</p></div>
+    </div>
+    <div class="x-tb">
+      <div class="x-t0"><button class="btn x-amb" type="button" data-next data-mag>▶&ensp;Fix Kurla’s problem</button><span class="x-need"><b>Kurla <span>3.9</span></b>Needs attention</span></div>
+      <div class="x-t1" id="x-locs"></div>
+      <div class="x-t2">
+        <button type="button" class="x-is hot" data-next><span class="x-tg a">High severity</span><h3>Cars delivered later than promised</h3><p>14 mentions. <q>Nobody told us it was late.</q></p><b>Open issue →</b></button>
+        <button type="button" class="x-is" data-no><span class="x-tg">Standard</span><h3>Long wait at service</h3><p>5 mentions. <q>Two hours for an oil change.</q></p></button>
+        <button type="button" class="x-is" data-no><span class="x-tg">Standard</span><h3>Bills over the estimate</h3><p>3 mentions. <q>Paid more than I was told.</q></p></button>
       </div>
+      <div class="x-t3"><div class="x-card"><h3>Cars delivered later than promised</h3><p class="x-mu">14 mentions this month, Kurla</p>
+        <button type="button" class="x-man hot" data-next><i>AN</i><span><b>Arjun Nair</b>Sales manager</span><em>Assign</em></button>
+        <button type="button" class="x-man" data-no><i>IS</i><span><b>Imran Shaikh</b>Service manager</span></button>
+        <button type="button" class="x-man" data-no><i>KS</i><span><b>Kavya Shah</b>Billing manager</span></button></div></div>
+      <div class="x-t4"><div class="x-card"><div class="x-who"><i>AN</i><span><b>Arjun Nair</b>Sales manager, now assigned</span></div>
+        <div class="x-pad"><p><span id="x-ty"></span><span class="x-car" aria-hidden="true"></span></p><button class="btn hot" type="button" data-next>Send →</button></div></div></div>
+      <div class="x-t5"><div class="x-card x-chat" id="x-chat">
+        <span class="dy">Today</span>
+        <div class="me"><small>You, enterprise manager</small>Arjun, can you look into this? 14 reviews this month say the car came late.</div>
+        <div><small>Arjun Nair, sales manager</small>Cars are reaching us late from the OEM, so our dates slip.</div>
+        <div><small>Rohan Mehta, cluster manager</small>Then give every customer one salesperson who keeps them updated.</div>
+        <span class="dy">Next day</span>
+        <div><small>Arjun Nair, sales manager</small>Done. Each customer has one salesperson and a weekly update.</div>
+        <span class="dy">The weeks after</span>
+        <p class="wk"><span><b>Week 1</b>No mentions</span><span><b>Week 2</b>No mentions</span><span><b>Week 3</b>New praise</span></p>
+        <p class="ok"><b>✓ Customers stopped mentioning it</b>Resolved by Rohan Mehta</p>
+      </div></div>
+      <div class="x-t6"><div class="x-up"><small>Kurla</small><b id="x-up">3.9</b><span class="stars" aria-hidden="true">★★★★★</span></div>
+        <blockquote class="x-card"><b>Sneha P.</b> <span class="stars" role="img" aria-label="5 stars">★★★★★</span><br>“Vikram was very helpful and kept me updated every week, so I always knew when it was coming. Got it two days early also!”</blockquote>
+        <a class="btn light" href="#contact" data-mag>Get a free analysis <span class="ar">→</span></a></div>
+    </div>
+    <div class="x-tf"><span class="x-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="x-ct">Click 1 of 4</span><button type="button" id="x-bk" hidden>Back</button></div>
+  </div>
+</section>
 
-      <form class="card" id="form" novalidate>
-        <div class="fh"><h3>Tell us about your business</h3><p>It takes less than a minute.</p></div>
-        <div class="fgrid">
-          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" placeholder="Your name" required></label>
-          <label for="f-mail">Work email<input id="f-mail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
-          <label class="wide" for="f-co">Company<input id="f-co" name="company" autocomplete="organization" placeholder="Company name" required></label>
-        </div>
-        <fieldset>
-          <legend>Number of locations</legend>
-          <div class="chips-r">
-            <label><input type="radio" name="locations" value="1–5" checked><span>1–5</span></label>
-            <label><input type="radio" name="locations" value="6–20"><span>6–20</span></label>
-            <label><input type="radio" name="locations" value="21–50"><span>21–50</span></label>
-            <label><input type="radio" name="locations" value="50+"><span>50+</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>I’m interested in</legend>
-          <div class="seg">
-            <label><input type="radio" name="interest" value="demo" checked><span><b>A demo</b><small>The live dashboard</small></span></label>
-            <label><input type="radio" name="interest" value="v3"><span><b>V3 <span class="soon-b">Soon</span></b><small>What’s coming next</small></span></label>
-          </div>
-        </fieldset>
-        <button class="btn" type="submit">Book a Demo <span class="ar">→</span></button>
-        <p class="done" id="done" hidden>This is a design preview, so nothing was sent. On the live site this form reaches the team.</p>
-      </form>
+<!-- 8 · REVIEWRANI+ -->
+<section class="x-plus x-soft" id="team" aria-labelledby="h-plus">
+  <div class="wrap">
+    <div class="x-p1">
+      <div class="x-pc"><span class="tag plain" data-rv>ReviewRani+</span><h2 id="h-plus" class="x-split">Or let our team <span class="gt">do it for you.</span></h2><p class="lede" data-rv>With ReviewRani+, you get your own account manager and our whole team.</p></div>
+      <div class="x-job" id="x-job" aria-hidden="true">
+        <div class="x-card"><span class="x-tg a">High severity</span><h3>Long wait at service</h3><div class="x-sl"></div>
+          <div class="x-acts">
+            <div><span><b>Andheri</b>9 mentions this month</span><em>Open issue</em></div>
+            <div><span><b>Imran Shaikh</b>Service manager</span><em>Assign</em></div>
+            <div><span>Imran, 9 customers waited too long this month. Can you check why?</span><em>Send</em></div>
+            <div class="fin"><span><b>✓ Fixed a few weeks later</b>Your account manager followed up</span></div>
+          </div></div>
+        <div class="x-hand am"><svg viewBox="0 0 30 34"><path d="M4 3l21 12-9 3-5 9z"/></svg><b>Your account manager</b></div>
+        <div class="x-hand m1"><svg viewBox="0 0 30 34"><path d="M4 3l21 12-9 3-5 9z"/></svg><b>ReviewRani team</b></div>
+        <div class="x-hand m2"><svg viewBox="0 0 30 34"><path d="M4 3l21 12-9 3-5 9z"/></svg><b>ReviewRani team</b></div>
+      </div>
+    </div>
+    <div class="x-climb" id="x-climb">
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0 270 C160 262 240 240 340 236 S520 190 620 172 S820 120 930 92 S1110 40 1200 18 V300 H0Z"/><path class="ln" pathLength="1" d="M0 270 C160 262 240 240 340 236 S520 190 620 172 S820 120 930 92 S1110 40 1200 18"/></svg>
+      <div><h2>With every fix, <span class="gt">revenue climbs.</span></h2><p>Our team stays on every issue, at all your locations.</p></div>
+    </div>
+    <div class="center x-sh"><h2 class="x-split">And fixing problems <span class="gt">is just the start.</span></h2><p class="lede" data-rv>Our team also looks after your KPIs, competitors, review campaigns and reports.</p></div>
+    <ul class="x-six">
+      <li data-tilt><i class="g1" aria-hidden="true"><u></u></i><b>Account manager</b><span>One person who knows your business</span></li>
+      <li data-tilt><i class="g2" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i><b>Issue follow-up</b><span>We stay on it until it is closed</span></li>
+      <li data-tilt><i class="g3" aria-hidden="true"><u></u><u></u><u></u></i><b>KPI tracking</b><span>At every location, in every review</span></li>
+      <li data-tilt><i class="g4" aria-hidden="true"><svg viewBox="0 0 120 50"><path pathLength="1" d="M4 40 L34 30 L62 34 L88 16 L116 8"/><path pathLength="1" d="M4 24 L34 28 L62 22 L88 28 L116 24"/></svg></i><b>Competitor tracking</b><span>Where they beat&nbsp;you, and what to do</span></li>
+      <li data-tilt><i class="g5" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i><b>Quarterly report</b><span>A deep dive for head office</span></li>
+      <li data-tilt><i class="g6" aria-hidden="true"><u>★</u><u>★</u><u>★</u><u>★</u><u>★</u></i><b>Review campaigns</b><span>More happy customers write about you</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 · PRICING -->
+<section class="x-price" id="pricing" aria-label="Pricing">
+  <div class="wrap x-pg">
+    <div class="x-own" data-rv>
+      <h2>Start with the product,</h2><h3>ReviewRani</h3>
+      <p class="x-sum"><span id="x-od" aria-hidden="true"></span><span class="sr" id="x-sd" aria-live="polite">₹1,200</span></p><p id="x-cap">per location, per month</p>
+      <label class="x-rg" for="x-r"><span>How many locations do you have?</span><output id="x-ro" for="x-r">1</output><input id="x-r" type="range" min="1" max="51" value="1"></label>
+      <div class="x-pins" id="x-pins" aria-hidden="true"></div>
+      <ul><li>Dashboard and issue tracker</li><li>Alerts on WhatsApp</li><li>Critical alerts to head office</li><li>Monthly reports</li><li>Competitor ratings</li><li>Review QR codes</li></ul>
+      <button class="btn" type="button" id="x-go" data-sales="start" data-mag>Get started</button>
+    </div>
+    <i class="x-and" aria-hidden="true">+</i>
+    <div class="x-with" data-rv style="--d:.15s"><canvas aria-hidden="true"></canvas>
+      <h2>or add our team.</h2><h3>ReviewRani+</h3><p class="x-sum">Custom price</p><p>Everything in ReviewRani, plus our team</p>
+      <button class="btn x-amb" type="button" data-sales="custom" data-mag>Talk to sales</button>
     </div>
   </div>
 </section>
+
+<!-- 10 · FREE ANALYSIS -->
+<section class="cta" id="contact" aria-labelledby="h-cta" style="padding-top:clamp(56px,7vw,96px)">
+  <div class="wrap">
+    <div class="cbox x-cb" data-rv>
+      <div class="copy"><canvas aria-hidden="true"></canvas>
+        <span class="eb">You made it to the end.</span>
+        <h2 id="h-cta" tabindex="-1">Get a free analysis of your business.</h2>
+        <p class="lede" id="x-d">See where you lose customers and what to fix first.</p>
+        <b class="x-nm" id="x-nm" aria-hidden="true"></b>
+      </div>
+      <div class="card x-fm">
+        <form id="x-f1"><small>Step 1 of 2</small>
+          <label>Business name<input name="business" required autocomplete="organization" maxlength="60"></label>
+          <label>City<input name="city" required autocomplete="address-level2" maxlength="40"></label>
+          <button class="btn" type="submit">Next <span class="ar">→</span></button></form>
+        <form id="x-f2" hidden><small><button type="button" id="x-fb">← Back</button> Step 2 of 2</small>
+          <label>Your name<input name="person" required autocomplete="name" maxlength="60"></label>
+          <label>WhatsApp number<input name="phone" required type="tel" autocomplete="tel" maxlength="18"></label>
+          <fieldset><legend>I manage</legend><div class="x-rl"><label><input type="radio" name="role" value="location"><span>One location</span></label><label><input type="radio" name="role" value="cluster"><span>A cluster</span></label><label><input type="radio" name="role" value="group"><span>The whole group</span></label></div></fieldset>
+          <button class="btn" type="submit">Get my free analysis</button></form>
+        <p class="done" id="x-f3" hidden>This is a design preview, so nothing was sent. On the live site this form reaches the team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="x-dlg" id="sales" aria-labelledby="x-dt">
+  <button type="button" class="x-x" aria-label="Close">×</button>
+  <h2 id="x-dt">Let’s get you started.</h2><p id="x-dd">Our team will call and set everything up with you.</p>
+  <form id="x-df"><label>Business name<input name="business" required autocomplete="organization" maxlength="60"></label><label>City<input name="city" required autocomplete="address-level2" maxlength="40"></label><label>Your name<input name="person" required autocomplete="name" maxlength="60"></label><label>WhatsApp number<input name="phone" required type="tel" autocomplete="tel" maxlength="18"></label><label>Locations<input name="places" required inputmode="numeric" maxlength="5"></label><button class="btn" type="submit">Request a call</button></form>
+  <p class="done" hidden>This is a design preview, so nothing was sent. On the live site this form reaches the team.</p>
+</dialog>
 
 </main>
 
@@ -1869,14 +2251,14 @@ footer .bottom nav { display: flex; gap: 18px; }
         <a class="brand" href="#top"><img src="reviewrani-logo.png" width="195" height="74" alt="ReviewRani"></a>
         <div class="fcta">
           <p>See every location, clearly.</p>
-          <a class="btn light" href="#contact" data-interest="demo">Book a Demo <span class="ar">→</span></a>
+          <a class="btn light" href="#contact">Get a free analysis <span class="ar">→</span></a>
         </div>
       </div>
       <div class="fmain">
         <p class="fabout">Know how every branch, every city and your whole business is doing, straight from your customer reviews.</p>
         <div class="fcols">
-          <div><h4>Product</h4><ul><li><a href="#features">Product</a></li><li><a href="#scale">Multi-location</a></li><li><a href="#compete">Competitor analysis</a></li></ul></div>
-          <div><h4>Get in touch</h4><ul><li><a href="#contact" data-interest="demo">Book a Demo</a></li><li><a href="#contact">Contact</a></li><!-- TODO: contact email --><li><a href="#" data-signin>Sign in</a></li></ul></div>
+          <div><h4>Product</h4><ul><li><a href="#hold">Product</a></li><li><a href="#team">ReviewRani+</a></li><li><a href="#scale">Multi-location</a></li><li><a href="#dealerships">Dealerships</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+          <div><h4>Get in touch</h4><ul><li><a href="#contact">Get a free analysis</a></li><li><a href="#contact">Contact</a></li><!-- TODO: contact email --><li><a href="#" data-signin>Sign in</a></li></ul></div>
           <div><h4>A <a href="https://salesraja.in/" target="_blank" rel="noopener">SalesRaja</a> product</h4><ul><li><a href="https://www.reviewrani.in/">ReviewRani</a></li><li><a href="https://leadsraja.in/" target="_blank" rel="noopener">LeadsRaja</a></li><li>WebRani</li></ul></div>
         </div>
       </div>
@@ -2056,7 +2438,7 @@ footer .bottom nav { display: flex; gap: 18px; }
 
   /* active link per section */
   var links = $$('.nav nav a, #sheet a[href^="#"]');
-  var ids = ['why', 'product', 'scale', 'v3', 'contact'];
+  var ids = ['dealerships', 'change', 'scale', 'hold', 'team', 'pricing', 'contact'];
   var setActive = function () {
     var y = navH() + innerHeight * 0.3, cur = '';
     ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) cur = id; });
@@ -2267,13 +2649,312 @@ footer .bottom nav { display: flex; gap: 18px; }
   }, 6000);
   akBtns.forEach(function (b, k) { b.addEventListener('click', function () { akPick(k); }); });
 
-  /* contact form: preview only */
-  $('#form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var bad = $$('[required]', e.target).filter(function (el) { return !el.checkValidity(); });
-    if (bad.length) { bad[0].focus(); if (bad[0].reportValidity) bad[0].reportValidity(); return; }
-    $('#done').hidden = false;
+})();
+</script>
+<script>
+/* Scroll story, the 4-click demo and the page's motion. No library: pin() turns a tall section into
+   one sticky stage, and a field of dots flies from shape to shape as you scroll. */
+(function () {
+  var R = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, seg = function (v, a, b) { return cl((v - a) / (b - a)); };
+  var ez = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }, out = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var rnd = function (i, k) { var x = Math.sin(i * 127.1 + (k || 0) * 311.7) * 43758.5453; return x - Math.floor(x); };
+  var css = function (el, k, v) { el.style.setProperty(k, v); };
+
+  /* headings split into words, so they can arrive one by one; a coloured phrase stays whole */
+  $$('.x-split, .x-cp h2').forEach(function (h) {
+    var i = 0;
+    [].slice.call(h.childNodes).forEach(function (n) {
+      if (n.nodeType === 1) { n.classList.add('x-w'); css(n, '--i', i); i += 2; return; }
+      var f = document.createDocumentFragment();
+      n.textContent.split(/( +)/).forEach(function (w) { if (!w) return; if (!w.trim()) { f.append(' '); return; } var s = document.createElement('span'); s.className = 'x-w'; s.textContent = w; css(s, '--i', i++); f.append(s); });
+      n.replaceWith(f);
+    });
   });
+  $$('.x-sl').forEach(function (s) { s.innerHTML = '<i></i>'.repeat(s.closest('#x-job') ? 9 : 14); });
+
+  /* ---------- dots ---------- */
+  var COL = ['#9db2d0', '#f6b83c', '#5b8fd9', '#17b3a3', '#2c9c82', '#c9d8ee', '#e0533d', '#f2a900', '#6d4fd0', '#2f63b8', '#ffd27a', '#6fe0c0'];
+  var BRAND = [9, 2, 3];
+  var mouse = { x: -1e4, y: -1e4 };
+  if (fine && !R) addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  var pts = function (n, fn) { var s = { x: new Float32Array(n), y: new Float32Array(n), r: new Float32Array(n), a: new Float32Array(n), c: new Uint8Array(n) }; for (var i = 0; i < n; i++) { var p = fn(i); s.x[i] = p[0]; s.y[i] = p[1]; s.r[i] = p[2]; s.a[i] = p[3]; s.c[i] = p[4]; } return s; };
+  // a drawn picture (text or a star) turned into evenly spaced dots
+  var stamp = function (n, W, H, box, paint, colour) {
+    var bw = Math.max(1, Math.round(box.w)), bh = Math.max(1, Math.round(box.h)), c = document.createElement('canvas'); c.width = bw; c.height = bh;
+    var g = c.getContext('2d', { willReadFrequently: true }); paint(g, bw, bh);
+    var d = g.getImageData(0, 0, bw, bh).data, area = 0, i, L = [], st;
+    for (i = 3; i < d.length; i += 4) if (d[i] > 127) area++;
+    st = Math.max(2.2, Math.sqrt(area / (n * .92)) * 1.05);
+    for (var tries = 0; tries < 8; tries++) {
+      L = []; var row = 0;
+      for (var y = st / 2; y < bh; y += st * .87, row++) for (var x = (row % 2 ? st : st / 2); x < bw; x += st) if (d[((y | 0) * bw + (x | 0)) * 4 + 3] > 127) L.push([x, y]);
+      if (L.length <= n) break; st *= 1.04;
+    }
+    L.sort(function (a, b) { return a[0] - b[0]; });
+    return pts(n, function (i) {
+      if (i < L.length) return [box.x + L[i][0], box.y + L[i][1], st * .43, 1, colour(L[i][0] / bw, i)];
+      return [rnd(i, 1) * W, rnd(i, 2) * H, 1.4, .25, colour(rnd(i, 3), i)];
+    });
+  };
+  var word = function (n, W, H, str, cx, cy, mw, mh, colour) {
+    var F = '700 100px Outfit, Geist, sans-serif', m = document.createElement('canvas').getContext('2d'); m.font = F;
+    var fs = Math.min(mw / m.measureText(str).width * 100, mh / .8), w = m.measureText(str).width * fs / 100 + 8, h = fs * 1.12;
+    return stamp(n, W, H, { x: cx - w / 2, y: cy - h / 2, w: w, h: h }, function (g, bw, bh) { g.font = F.replace('100px', fs + 'px'); g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText(str, bw / 2, bh / 2 + fs * .04); }, colour);
+  };
+  var brand = function (u) { return BRAND[Math.min(2, u * 3 | 0)]; };
+  // live shapes move on their own: live(i, time, o) fills o.x, o.y, o.r, o.a
+  var spheres = function (n, cs, colour, size) {
+    var k = cs.length, per = Math.ceil(n / k);
+    var s = pts(n, function (i) { return [0, 0, size || 2.2, 1, colour(i % k, i)]; });
+    s.live = function (i, T, o) { var q = cs[i % k], j = (i / k) | 0, y = 1 - 2 * (j + .5) / per, a = j * 2.39996 + T * .35 + (i % k), rr = Math.sqrt(1 - y * y), z = Math.sin(a) * rr; o.x = q[0] + Math.cos(a) * rr * q[2]; o.y = q[1] + y * q[2]; o.r = s.r[i] * (.65 + .45 * (z + 1) / 2); o.a = .35 + .65 * (z + 1) / 2; };
+    return s;
+  };
+  var halo = function (n, cx, cy, rx, ry, colour) {
+    var s = pts(n, function (i) { return [0, 0, 1.1 + rnd(i, 4) * 2.2, .25 + rnd(i, 5) * .6, colour(i)]; });
+    s.live = function (i, T, o) { var a = rnd(i, 1) * 6.283 + T * (.05 + rnd(i, 6) * .09), b = .92 + Math.pow(rnd(i, 2), 2) * .38 + Math.sin(T * .8 + i) * .012; o.x = cx + Math.cos(a) * rx * b; o.y = cy + Math.sin(a) * ry * b; o.r = s.r[i]; o.a = s.a[i]; };
+    return s;
+  };
+  var wall = function (n, W, H, o) {
+    var st = Math.sqrt(W * H / n), cols = Math.ceil(W / st), order = [];
+    for (var i = 0; i < n; i++) order.push(i); order.sort(function (a, b) { return rnd(a, 9) - rnd(b, 9); });
+    return pts(n, function (i) { if (o.hot && o.hot[i]) return o.hot[i]; var k = order[i], x = (k % cols + .5) * st, y = (((k / cols) | 0) + .5) * st; return [x, y, o.r || 2, (o.dim && x < W * o.dim ? .12 : 1) * (o.a || .5), o.c == null ? 0 : o.c]; });
+  };
+
+  function Dots(cv, n) {
+    var g = cv.getContext('2d'), me = { W: 0, H: 0, n: n, keys: [] }, dpr = 1, o = {}, q = {};
+    me.size = function () { var b = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 1.75); me.W = cv.offsetWidth; me.H = cv.offsetHeight; cv.width = me.W * dpr; cv.height = me.H * dpr; };
+    // keys: [when the flight starts, how long it takes, shape]
+    me.draw = function (u, T, over) {
+      var K = me.keys, k = 0, i; if (!K.length) return;
+      while (k < K.length - 1 && u >= K[k + 1][0]) k++;
+      var A = K[Math.max(0, k - 1)][2], B = K[k][2], m = k ? seg(u, K[k][0], K[k][0] + K[k][1]) : 1; if (R) m = 1;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, me.W, me.H);
+      var b = cv.getBoundingClientRect(), mx = mouse.x - b.left, my = mouse.y - b.top, bins = {};
+      for (i = 0; i < n; i++) {
+        var e = m >= 1 ? 1 : ez(cl(m * 1.45 - rnd(i, 7) * .45)), x, y, r, a, c;
+        if (B.live) B.live(i, T, o); else { o.x = B.x[i]; o.y = B.y[i]; o.r = B.r[i]; o.a = B.a[i]; }
+        x = o.x; y = o.y; r = o.r; a = o.a; c = B.c[i];
+        if (e < 1) {
+          if (A.live) A.live(i, T, q); else { q.x = A.x[i]; q.y = A.y[i]; q.r = A.r[i]; q.a = A.a[i]; }
+          var sw = Math.sin(e * 3.1416) * (rnd(i, 8) - .5) * Math.min(130, (Math.abs(x - q.x) + Math.abs(y - q.y)) * .35);                // a swerve, so flights curl instead of sliding
+          x = q.x + (x - q.x) * e + sw; y = q.y + (y - q.y) * e - Math.abs(sw) * .5; r = q.r + (r - q.r) * e; a = q.a + (a - q.a) * e; if (e < .5) c = A.c[i];
+        }
+        if (!R) { x += Math.sin(T * .9 + i) * .7; y += Math.cos(T * .8 + i * 1.7) * .7; var dx = x - mx, dy = y - my, dd = dx * dx + dy * dy; if (dd < 14400) { var s = Math.sqrt(dd) || 1, f = Math.pow(1 - s / 120, 2) * 42; x += dx / s * f; y += dy / s * f; } }
+        if (a < .02 || r < .1) continue;
+        var key = c * 10 + Math.min(9, Math.round(a * 9)); (bins[key] || (bins[key] = [])).push(x, y, r);
+      }
+      for (var kk in bins) { var L = bins[kk]; g.globalAlpha = (kk % 10) / 9; g.fillStyle = COL[kk / 10 | 0]; g.beginPath(); for (i = 0; i < L.length; i += 3) { g.moveTo(L[i] + L[i + 2], L[i + 1]); g.arc(L[i], L[i + 1], L[i + 2], 0, 6.2832); } g.fill(); }
+      g.globalAlpha = 1; if (over) over(g, u, T);
+    };
+    return me;
+  }
+
+  /* one clock for everything on screen */
+  var jobs = [];
+  var watch = function (el, fn, resize) { var j = { fn: fn, on: false, resize: resize }; jobs.push(j); new IntersectionObserver(function (e) { j.on = e[e.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(el); return j; };
+  var last = 0;
+  requestAnimationFrame(function loop(t) { var dt = Math.min(.05, (t - last) / 1000); last = t; for (var i = 0; i < jobs.length; i++) if (jobs[i].on) jobs[i].fn(R ? 0 : t / 1000, dt); requestAnimationFrame(loop); });
+
+  function pin(sec, w, build, tick, over, n) {
+    var st = $('.x-st', sec), cps = $$('.x-cp', st), fds = $$('.x-fd', st), sum = w.reduce(function (a, b) { return a + b; }, 0), cur = null;
+    css(sec, 'height', 'calc(' + Math.round(sum * 88) + 'vh + 100vh)'); sec.style.height = Math.round(sum * 88 + 100) + 'vh';
+    var D = Dots($('canvas', st), n || (innerWidth < 700 ? 1050 : 1500));
+    var resize = function () { D.size(); D.keys = build(D.n, D.W, D.H, innerWidth <= 900); };
+    var at = function () { var r = sec.getBoundingClientRect(), p = cl(-r.top / Math.max(1, r.height - st.offsetHeight)) * sum, i = 0; while (i < w.length - 1 && p > w[i]) { p -= w[i]; i++; } return i + Math.min(.9999, p / w[i]); };
+    var vis = function (u, a, b) { var i = a === 0 ? 1 : seg(u, a + .02, a + .34), o = b >= w.length - 1 ? 1 : 1 - seg(u, b + .9, b + 1.03); if (R) { i = u >= a ? 1 : 0; o = u < b + 1 || b >= w.length - 1 ? 1 : 0; } return [i, o]; };
+    var put = function (el, v) { var o = v[0] <= 0 ? 0 : v[1]; el.style.visibility = o <= 0 ? 'hidden' : ''; if (o <= 0) return; css(el, '--t', v[0].toFixed(3)); css(el, '--y', ((1 - v[1]) * -50).toFixed(1) + 'px'); };
+    resize();
+    watch(sec, function (T, dt) {
+      var go = at(); cur = cur == null || R || Math.abs(go - cur) > 2.5 ? go : cur + (go - cur) * (1 - Math.exp(-dt / .09));
+      cps.forEach(function (c, i) { var v = vis(cur, i, i); put(c, v); css(c, '--o', v[1].toFixed(3)); });
+      fds.forEach(function (f) { var v = vis(cur, +f.dataset.a, +f.dataset.b); put(f, v); css(f, '--o', Math.min(1, v[0] * 1.6 * v[1]).toFixed(3)); });
+      if (tick) tick(cur, D); D.draw(cur, T, over);
+    }, resize);
+  }
+
+  /* ---------- the story ---------- */
+  var NAMES = ['Powai', 'Saket', 'Andheri', 'Kurla', 'Hebbal', 'Connaught Place', 'Noida', 'Thane', 'Whitefield', 'Indiranagar'], cells = [];
+  var grid10 = function (W, H, small) { var c = small ? (W < 520 ? 3 : 4) : 5, r = Math.ceil(10 / c), top = H * .3, h = H * .62 / r, w = Math.min(W * .94, 1240) / c, R0 = Math.min(w * .36, h * .33); return NAMES.map(function (_, i) { var row = i / c | 0, inrow = row === r - 1 ? 10 - row * c : c; return [W / 2 + (i % c - (inrow - 1) / 2) * w, top + h * row + h * .42, R0, h]; }); };
+  var lit = function (box, n, cls) { $$('.x-sl i', box).forEach(function (d, i) { d.className = i < n ? cls : cls === 'ok' ? 'on' : ''; }); };
+  var fc = [0, 0], spots = [];
+  var iss = $('#x-iss'), talk = $('#x-talk'), tri = $('.x-tri'), ill = $('.x-ill');
+  pin($('#story'), [.9, .9, 1, 1.1, 1, 1.6, 1.1, 2.4, 1.1, 1.3], function (n, W, H, sm) {
+    fc = sm ? [W / 2, H * .66] : [W * .72, H * .5];
+    var fw = sm ? W * .43 : Math.min(W * .23, 330), fh = sm ? H * .26 : H * .36, hot = {}, hot1 = { 0: [fc[0], fc[1], 9, 1, 1] };
+    spots = []; for (var i = 0; i < 14; i++) { var a = i * 2.39996, d = Math.sqrt(i / 13.5); hot[i] = [fc[0] + Math.cos(a) * d * fw * 1.1, fc[1] + Math.sin(a) * d * fh, 9, 1, 1]; spots.push(hot[i]); }
+    var hi = sm ? H * .3 : H * .38, cy = sm ? H * .55 : H * .57, mw = sm ? W * .92 : Math.min(W * .84, 1150);
+    cells = grid10(W, H, sm);
+    var cool = function (i) { return i < 14 ? 1 : [0, 2, 3, 0][i % 4]; }, calm = function (i) { return [4, 3, 11, 4][i % 4]; };
+    var rx = sm ? W * .5 : Math.min(W * .235, 370), ry = sm ? H * .3 : Math.min(H * .46, 360);
+    var starR = sm ? Math.min(W * .4, H * .25) : Math.min(W * .21, H * .38);
+    var star = stamp(n, W, H, { x: fc[0] - starR, y: fc[1] - starR, w: starR * 2, h: starR * 2 }, function (g, b) { g.beginPath(); for (var k = 0; k < 10; k++) { var q = -Math.PI / 2 + k * Math.PI / 5, z = b / 2 * (k % 2 ? .46 : .98); g.lineTo(b / 2 + Math.cos(q) * z, b / 2 + Math.sin(q) * z); } g.closePath(); g.lineJoin = 'round'; g.fill(); }, function (u, i) { return i % 7 ? 7 : 10; });
+    var rs = function (t) { return word(n, W, H, t, W / 2, cy, mw, hi, brand); };
+    return [[0, 0, wall(n, W, H, { dim: sm ? 0 : .48, hot: { 0: [fc[0], fc[1], 2, 0, 1] }, a: .3 })], [.85, .3, wall(n, W, H, { dim: sm ? 0 : .48, hot: hot1, a: .5 })], [1.95, .45, wall(n, W, H, { dim: sm ? 0 : .48, hot: hot, a: .22 })],
+      [2.95, .5, halo(n, fc[0], fc[1], rx, ry, cool)], [5.3, .5, halo(n, fc[0], fc[1], rx, ry, calm)], [5.97, .5, star],
+      [6.95, .3, rs('₹4 lakh')], [7.32, .1, rs('₹6 lakh')], [7.47, .1, rs('₹8 lakh')], [7.62, .12, rs('₹10 lakh+')],
+      [7.98, .5, spheres(n, cells, function (k, i) { return [4, 3, 2][i / 10 % 3 | 0]; }, 1.9)], [8.95, .5, word(n, W, H, '₹1 Cr+', W / 2, H * .57, sm ? W * .94 : W * .8, sm ? H * .36 : H * .52, brand)]];
+  }, function (u) {
+    var one = $('#x-one'); if (u < 1) { css(one, '--o', (1 - seg(u, .72, .92)).toFixed(3)); one.firstElementChild.style.scale = (1 - seg(u, .68, .95) * .85).toFixed(3); }
+    if (u > 2.9 && u < 4.1) lit(iss, Math.floor(seg(u, 3.1, 3.55) * 14), 'on');
+    if (u > 4.9 && u < 6.1) { var f = Math.floor(seg(u, 5.48, 5.78) * 14); lit(talk, f, 'ok'); $('.x-n b', talk).textContent = 14 - f; $$('.x-m', talk).forEach(function (m, i) { m.classList.toggle('off', u < 5.18 + i * .15); }); css($('.x-done', talk), '--d', seg(u, 5.74, 5.86).toFixed(3)); }
+    var t = u > 7 && u < 8.1; css(tri, '--o', t ? 1 - seg(u, 7.92, 8.02) : 0); $$('li', tri).forEach(function (l, i) { l.classList.toggle('on', u > 7.34 + i * .15); }); css(ill, '--o', u > 7.05 ? 1 : 0);
+  }, function (g, u, T) {
+    if (u > 2 && u < 3.1) { var k = seg(u, 2.35, 2.75), z = 1 - seg(u, 2.95, 3.08); g.strokeStyle = '#f6b83c'; g.lineWidth = 1.5; spots.forEach(function (s, i) { if (!i) return; var p = cl(k * 1.6 - i * .045); g.globalAlpha = .5 * p * z; g.beginPath(); g.moveTo(spots[0][0], spots[0][1]); g.lineTo(spots[0][0] + (s[0] - spots[0][0]) * p, spots[0][1] + (s[1] - spots[0][1]) * p); g.stroke(); }); }
+    if (u > 1 && u < 3) { var list = u < 2.2 ? spots.slice(0, 1) : spots; list.forEach(function (s, i) { var p = (T * .6 + i * .13) % 1; g.globalAlpha = (1 - p) * .6 * (1 - seg(u, 2.85, 3)) * seg(u, 1.1, 1.25); g.strokeStyle = '#f6b83c'; g.lineWidth = 2; g.beginPath(); g.arc(s[0], s[1], 10 + p * 34, 0, 6.2832); g.stroke(); }); }
+    if (u > 8 && u < 9.1) { var a = seg(u, 8.3, 8.5) * (1 - seg(u, 8.92, 9.02)), fs = innerWidth < 700 ? 13 : 16; g.globalAlpha = a; g.textAlign = 'center'; cells.forEach(function (c, i) { g.fillStyle = '#4b5068'; g.font = '500 ' + fs + 'px Outfit, sans-serif'; g.fillText(NAMES[i], c[0], c[1] + c[2] + fs * 1.7); g.fillStyle = '#0a7a68'; g.font = '600 ' + fs + 'px Outfit, sans-serif'; g.fillText('₹10 lakh+', c[0], c[1] + c[2] + fs * 3); }); }
+    g.globalAlpha = 1;
+  });
+
+  /* ---------- VFM Motors ---------- */
+  pin($('#proof'), [.8, 1.1, 1.3, 1.2], function (n, W, H, sm) {
+    var c = sm ? [W / 2, H * .68] : [W * .73, H * .5], cs = [], i;
+    for (i = 0; i < 10; i++) { var a = i * 2.39996, d = Math.sqrt((i + .3) / 10) * (sm ? Math.min(W * .4, H * .24) : Math.min(W * .22, H * .38)); cs.push([c[0] + Math.cos(a) * d, c[1] + Math.sin(a) * d, sm ? 26 : 46]); }
+    var sky = pts(n, function (i) { return [0, 0, .8 + rnd(i, 4) * 1.8, .2 + rnd(i, 5) * .6, i % 9 ? 5 : 10]; });
+    sky.live = function (i, T, o) { var a = rnd(i, 1) * 6.283 + T * .04, d = (.25 + rnd(i, 2) * .9) * Math.max(W, H) * .6; o.x = W / 2 + Math.cos(a) * d; o.y = H / 2 + Math.sin(a) * d * .75; o.r = sky.r[i]; o.a = sky.a[i]; };
+    var grid = wall(n, W, H, { c: 5, a: .28, r: 1.7, dim: sm ? 0 : .46 }), bye = pts(n, function (i) { return i < 152 ? [0, 0, sm ? 3.6 : 5, 1, 10] : [grid.x[i], grid.y[i], grid.r[i], grid.a[i], 5]; });
+    bye.live = function (i, T, o) { o.r = bye.r[i]; if (i >= 152) { o.x = bye.x[i]; o.y = bye.y[i]; o.a = bye.a[i]; return; } var p = (rnd(i, 3) + T * (.03 + rnd(i, 6) * .05)) % 1, x0 = sm ? 0 : W * .5, w = W - x0; o.x = x0 + (rnd(i, 1) * .85 + p * .22) * w; o.y = sm ? H * (.42 + rnd(i, 2) * .54) - p * 40 : H * (.06 + rnd(i, 2) * .9) - p * 60; o.a = Math.sin(p * 3.1416); };
+    return [[0, 0, sky], [.9, .45, spheres(n, cs, function (k, i) { return i % 11 ? 5 : 11; }, 1.7)], [1.95, .4, bye], [2.95, .45, word(n, W, H, '₹42L', W / 2, H * .6, sm ? W * .9 : W * .66, sm ? H * .36 : H * .5, function (u, i) { return i % 5 ? 10 : 1; })]];
+  });
+
+  /* ---------- alerts ---------- */
+  var phs = $('#x-phs'), phones = $$('.x-ph', phs), buzzed = false, lanes = [];
+  pin($('#alerts'), [.8, 1.6, 1.3], function (n, W, H, sm) {
+    var sp = phones[1].offsetLeft - phones[0].offsetLeft, one = innerWidth <= 700;
+    lanes = [-1, 0, 1].map(function (k) { return one ? W / 2 + k * 60 : W / 2 + k * sp; });
+    var cloud = pts(n, function (i) { return [0, 0, 1.2 + rnd(i, 4) * 2.6, .3 + rnd(i, 5) * .6, i % 17 === 0 ? 1 : [0, 2, 3][i % 3]]; });
+    cloud.live = function (i, T, o) { var a = rnd(i, 1) * 6.283 + T * .06, d = .62 + rnd(i, 2) * .6; o.x = W / 2 + Math.cos(a) * d * W * .5; o.y = H / 2 + Math.sin(a) * d * H * .5; o.r = cloud.r[i]; o.a = cloud.a[i]; };
+    var rain = function (v, col) { var s = pts(n, function (i) { return [0, 0, 1.2 + rnd(i, 4) * 2.4, .8, col(i)]; }); s.live = function (i, T, o) { var p = (rnd(i, 1) + T * v * (.6 + rnd(i, 2) * .8)) % 1, k = out(p), L = lanes[i % 3]; var sx = W * (rnd(i, 3) * 1.2 - .1); o.x = sx + (L - sx) * ez(p) + (rnd(i, 5) - .5) * 200 * (1 - p); o.y = -20 + p * H * .62; o.r = s.r[i]; var tx = Math.abs(o.x - W / 2) < Math.min(W * .47, 440) ? seg(o.y, H * .33, H * .42) : 1; o.a = Math.sin(p * 3.1416) * .8 * tx; }; return s; };
+    return [[0, 0, cloud], [.95, .35, rain(.07, function (i) { return i % 6 ? [0, 2, 3][i % 3] : 1; })], [1.97, .25, rain(.16, function (i) { return i % 3 ? 6 : 1; })]];
+  }, function (u) {
+    phones.forEach(function (p, i) { css(p, '--t', out(R ? (u >= 1 ? 1 : 0) : seg(u, .92 + i * .08, 1.25 + i * .08)).toFixed(3)); css($('.al', p), '--m', out(R ? 1 : seg(u, 1.28 + i * .16, 1.4 + i * .16)).toFixed(3)); css($('.cr', p), '--m', out(R ? (u >= 2 ? 1 : 0) : seg(u, 2.16, 2.28)).toFixed(3)); });
+    phs.style.visibility = u < .9 ? 'hidden' : '';
+    if (innerWidth <= 700) css(phs, '--x', (-280 * (R ? Math.min(2, Math.max(0, Math.floor((u - 1) * 3))) : ez(seg(u, 1.42, 1.58)) + ez(seg(u, 1.72, 1.88)) - ez(seg(u, 2.45, 2.6)) - ez(seg(u, 2.7, 2.85)))).toFixed(1) + 'px'); else css(phs, '--x', '0px');
+    var b = u > 2.14; if (b !== buzzed) { buzzed = b; phs.classList.toggle('buzz', b); }
+  }, null, innerWidth < 700 ? 420 : 900);
+
+  /* ---------- the page's smaller scroll moves ---------- */
+  var bar = document.createElement('div'); bar.className = 'x-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar);
+  var hz = $('#change'), ht = $('.x-ht', hz), tiles = $$('.x-tile', hz), wide = matchMedia('(min-width: 901px)'), run = 0;
+  var tin = $('#x-tiltin'), darks = $$('.x-dark'), fixes = $$('#x-fix li'), climb = $('#x-climb'), mq = $('#x-mq'), fl = $('#x-float');
+  var TXT = ['Test ride was smooth and nobody pushed us to buy.', 'Good showroom but my car came four days late.', 'Service advisor explained every line of the bill.', 'Easy parking and a clean waiting lounge.', 'Nobody called to say delivery had moved.', 'Got a fair price for my old scooter.', 'Third visit, same brake noise.', 'Insurance and paperwork done in one visit.', 'Pickup and drop for service was on time.', 'Final price matched the quote, no surprises.', 'Bill was higher than the estimate.', 'Booked online, dropped the car, done by lunch.', 'Very polite team at the front desk.', 'Had to call twice for an update.', 'Good coffee, honest advice.', 'They took time to explain the features.', 'My father felt very comfortable here.', 'Will come back for my next service.'];
+  var pill = function (t) { return '<span' + (t.indexOf('Third') ? '' : ' class="hot"') + '>' + t + '</span>'; };
+  mq.innerHTML = [0, 1].map(function (r) { var l = TXT.filter(function (_, i) { return i % 2 === r; }).map(pill).join(''); return '<div>' + l + l + '</div>'; }).join('');
+  var mrow = [].slice.call(mq.children), mv = 0, sy = scrollY;
+  watch(mq, function (T, dt) { var v = scrollY - sy; sy = scrollY; mv += R ? 0 : 34 * dt + v * .35; mrow.forEach(function (r, i) { var w = r.scrollWidth / 2 + 6, x = ((mv % w) + w) % w; r.style.transform = 'translateX(' + (i ? x - w : -x).toFixed(1) + 'px) skewX(' + Math.max(-10, Math.min(10, v * -.25)).toFixed(1) + 'deg)'; }); });
+
+  var FL = [[5, 17, 6, .9], [73, 13, 1, .7], [3, 40, 3, .5], [80, 37, 10, .8], [8, 56, 15, .6], [74, 54, 4, .5]];
+  FL.forEach(function (f) { fl.insertAdjacentHTML('beforeend', pill(TXT[f[2]])); });
+  var fs = [].slice.call(fl.children), hx = 0, hy = 0;
+  if (!R) watch(fl, function (T, dt) { var tx = mouse.x < 0 ? 0 : mouse.x / innerWidth - .5, ty = mouse.y < 0 ? 0 : mouse.y / innerHeight - .5; hx += (tx - hx) * dt * 4; hy += (ty - hy) * dt * 4; var p = cl(scrollY / innerHeight); fs.forEach(function (s, i) { var d = FL[i][3], side = FL[i][0] < 50 ? -1 : 1; s.style.transform = 'translate(' + (hx * -70 * d + side * p * 340 * d).toFixed(1) + 'px,' + (hy * -50 * d + Math.sin(T * .8 + i * 1.7) * 9 - p * 160 * d).toFixed(1) + 'px) rotate(' + (side * p * 18 + Math.sin(T * .5 + i) * 1.6).toFixed(2) + 'deg)'; s.style.opacity = 1 - p * 1.1; }); });
+  fs.forEach(function (s, i) { s.style.left = FL[i][0] + '%'; s.style.top = FL[i][1] * innerHeight / 100 + 'px'; });
+
+  var layH = function () { if (wide.matches && !R) { run = Math.max(0, ht.scrollWidth - innerWidth); hz.style.height = 'calc(100vh + ' + run + 'px)'; } else { run = 0; hz.style.height = ''; ht.style.transform = ''; } };
+  var count = function (b) { var n = +b.dataset.n, t0 = performance.now(); (function f(t) { var k = out(cl((t - t0) / 1100)); b.textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(f); })(t0); };
+  var scroll = function () {
+    var H = innerHeight;
+    bar.style.transform = 'scaleX(' + cl(scrollY / Math.max(1, document.documentElement.scrollHeight - H)).toFixed(4) + ')';
+    if (!R) {
+      css(tin, '--p', out(seg(H - tin.getBoundingClientRect().top, H * .02, H * .72)).toFixed(3));
+      darks.forEach(function (d) { css(d, '--k', out(seg(H - d.getBoundingClientRect().top, H * .1, H * .85)).toFixed(3)); });
+      fixes.forEach(function (l) { css(l, '--q', seg(H - l.getBoundingClientRect().top, H * .06, H * .42).toFixed(3)); });
+      css(climb, '--c', seg(H - climb.getBoundingClientRect().top, H * .3, H * 1.05).toFixed(3));
+      if (run) ht.style.transform = 'translateX(' + (-cl(-hz.getBoundingClientRect().top / run) * run).toFixed(1) + 'px)';
+    }
+    tiles.forEach(function (t) { if (t.done) return; var r = t.getBoundingClientRect(); if (r.top < H * .85 && r.bottom > 0 && r.left < innerWidth * .82) { t.done = 1; t.classList.add('in'); if (!R) $$('[data-n]', t).forEach(count); } });
+  };
+  if (!R) { var so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); so.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' }); $$('.x-split').forEach(function (h) { so.observe(h); }); }
+  addEventListener('scroll', scroll, { passive: true });
+
+  if (fine && !R) {
+    $$('[data-tilt]').forEach(function (c) { c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); css(c, '--ry', ((e.clientX - r.left) / r.width - .5) * 12 + 'deg'); css(c, '--rx', ((e.clientY - r.top) / r.height - .5) * -12 + 'deg'); }); c.addEventListener('pointerleave', function () { css(c, '--rx', '0deg'); css(c, '--ry', '0deg'); }); });
+    $$('[data-mag]').forEach(function (b) { b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * .35).toFixed(1) + 'px'; }); b.addEventListener('pointerleave', function () { b.style.translate = ''; }); });
+  }
+
+  /* ---------- 4 clicks ---------- */
+  var tour = $('#hold'), tw = $('#x-tour'), ths = $$('.x-th > *', tw), tbs = $$('.x-tb > *', tw), step = 0, u5 = 0, goal = 0, tm = [], MSG = 'Arjun, can you look into this? 14 reviews this month say the car came late.';
+  var SC = ['4.1', '4.3', '4.3', '3.9', '4.4', '4.7', '4.5', '4.5', '4.6', '4.7'], locs = $('#x-locs'), chat = $('#x-chat'), TD = Dots($('canvas', tour), innerWidth < 700 ? 700 : 1300);
+  locs.innerHTML = NAMES.map(function (n, i) { return '<button type="button" ' + (i === 3 ? 'class="low" data-next' : 'data-no') + '><span>' + n + ' ' + SC[i] + '</span></button>'; }).join('');
+  var later = function (f, ms) { tm.push(setTimeout(f, R ? 0 : ms)); };
+  var show = function (n, quiet) {
+    step = n; tm.forEach(clearTimeout); tm = []; goal = n; tw.dataset.at = n;
+    [ths, tbs].forEach(function (l) { l.forEach(function (e, i) { e.classList.toggle('on', i === n); e.inert = i !== n; }); });
+    $$('.x-dots i', tw).forEach(function (d, i) { d.className = i < n - (n > 4 ? 0 : 1) || n > 4 ? 'on' : ''; });
+    $('#x-ct').textContent = n === 0 ? '4 clicks' : n < 5 ? 'Click ' + n + ' of 4' : n === 5 ? 'Tap the chat to speed up' : 'Done in 4 clicks';
+    var bk = $('#x-bk'); bk.hidden = n === 0 || n === 5; bk.textContent = n === 6 ? 'Start again' : 'Back';
+    if (n === 4) { var ty = $('#x-ty'); ty.textContent = R ? MSG : ''; if (!R) MSG.split('').forEach(function (c, i) { later(function () { ty.textContent = MSG.slice(0, i + 1); }, 500 + i * 24); }); }
+    if (n === 5) { var ms = [].slice.call(chat.children); ms.forEach(function (m, i) { m.classList.toggle('off', i > 1 && !R); if (i > 1) later(function () { m.classList.remove('off'); }, 700 + (i - 1) * 850); }); if (!R) later(function () { show(6); }, 700 + ms.length * 850 + 1200); else { bk.hidden = false; bk.textContent = 'See the result'; } }
+    if (n === 6) { var up = $('#x-up'), t0 = performance.now(); if (R) up.textContent = '4.1'; else { up.textContent = '3.9'; [4.0, 4.1].forEach(function (v, i) { later(function () { up.textContent = v.toFixed(1); }, 900 + i * 500); }); } }
+    if (!quiet) { var f = $('[data-next]', tbs[n]) || (bk.hidden ? null : bk); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 60); }
+  };
+  tw.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) { if (step === 5 && e.target.closest('#x-chat')) show(6); return; }
+    if (b.id === 'x-bk') { show(step === 6 ? 0 : step === 5 ? 6 : step - 1); return; }
+    if (b.hasAttribute('data-next')) show(step + 1);
+    else if (b.hasAttribute('data-no')) { b.classList.remove('x-nope'); void b.offsetWidth; b.classList.add('x-nope'); }
+  });
+  var tsize = function () {
+    TD.size(); var W = TD.W, H = TD.H, n = TD.n, sm = innerWidth <= 900, base = tour.getBoundingClientRect(), tb = $('.x-tb', tw).getBoundingClientRect(), cx = W / 2, cy = tb.top - base.top + tb.height / 2;
+    // measure from layout, not from a hidden step's shrunken box
+    var lc = $$('button', locs).map(function (b) { var x = b.offsetLeft, y = b.offsetTop, p = b.offsetParent; while (p && p !== tour) { x += p.offsetLeft; y += p.offsetTop; p = p.offsetParent; } return [x + b.offsetWidth / 2, y + (b.offsetHeight - 28) / 2, Math.min(b.offsetWidth * .4, (b.offsetHeight - 44) / 2)]; });
+    var big = spheres(n, [[cx, cy, sm ? Math.min(120, W * .32) : 150]], function (k, i) { return rnd(i, 11) > .17 ? 5 : 10; }, 2.4), ten = spheres(n, lc, function (k, i) { return k === 3 ? (rnd(i, 11) > .55 ? 5 : 10) : (rnd(i, 11) > .06 ? 5 : 10); }, 1.7);
+    var hl = halo(n, cx, cy, sm ? W * .52 : Math.min(W * .44, 620), sm ? H * .36 : Math.min(H * .42, 320), function (i) { return i % 6 ? 5 : 10; }), ok = halo(n, cx, cy, sm ? W * .5 : 380, sm ? H * .3 : 260, function (i) { return [11, 11, 5, 10][i % 4]; });
+    var ty = tb.top - base.top; [hl, ok].forEach(function (s) { var f = s.live; s.live = function (i, T, o) { f(i, T, o); o.a *= seg(o.y, ty - 90, ty + 10); }; });
+    var pop = pts(n, function (i) { return [0, 0, 2 + rnd(i, 4) * 3, 1, [11, 10, 2, 5, 3][i % 5]]; });
+    pop.live = function (i, T, o) { var p = (rnd(i, 1) + T * (.05 + rnd(i, 2) * .08)) % 1; o.x = rnd(i, 3) * W + Math.sin(T + i) * 20; o.y = -20 + p * (H + 40); o.r = pop.r[i]; o.a = Math.sin(p * 3.1416) * .8 * (Math.abs(o.x - cx) < 470 ? .15 : 1); };
+    TD.keys = [[0, 0, big], [.02, .96, ten], [1.02, .96, hl], [5.02, .5, ok], [5.55, .44, pop]];
+  };
+  show(0, true); tsize();
+  watch(tour, function (T, dt) { u5 = R ? goal : u5 + Math.max(-dt * 6, Math.min(dt * (goal === 6 ? .9 : 1.1), goal - u5)); TD.draw(u5, T); }, tsize);
+
+  /* ---------- the team at work ---------- */
+  var job = $('#x-job'), acts = $$('.x-acts > div', job), hands = $$('.x-hand', job), jb = $('.x-card', job), ja = 0, jt = null, seen = false;
+  var move = function (h, x, y) { css(h, '--hx', x + 'px'); css(h, '--hy', y + 'px'); };
+  var act = function (n) {
+    ja = n; acts.forEach(function (a, i) { a.classList.toggle('on', i === n); a.classList.toggle('gone', i < n); }); $$('.x-sl i', job).forEach(function (d) { d.className = n === 3 ? 'ok' : 'on'; });
+    var W = job.clientWidth, H = job.clientHeight, em = $('em', acts[n]), L = Math.min(jb.offsetLeft + jb.offsetWidth - 90, W - 180);
+    move(hands[1], W * (n % 2 ? .02 : .1), H * (n % 2 ? .12 : .02)); move(hands[2], Math.max(0, W - 170 - (n % 2) * 50), H * (n % 2 ? .03 : .1));
+    move(hands[0], em ? L : W * .3, em ? jb.offsetTop + jb.offsetHeight - 52 : H - 70);
+    clearTimeout(jt); if (R || !seen) return;
+    jt = setTimeout(function () { job.classList.add('tap'); jt = setTimeout(function () { job.classList.remove('tap'); act((n + 1) % 4); }, 240); }, n === 3 ? 2600 : 1700);
+  };
+  act(R ? 3 : 0); new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) act(ja); else clearTimeout(jt); }, { threshold: .3 }).observe(job);
+
+  /* ---------- pricing ---------- */
+  var rg = $('#x-r'), od = $('#x-od'), pins = $('#x-pins'); pins.innerHTML = '<i></i>'.repeat(50); var pi = $$('i', pins);
+  var price = function () {
+    var n = +rg.value, many = n > 50, s = many ? 'Custom price' : '₹' + (n * 1200).toLocaleString('en-IN');
+    var sh = s.replace(/\d/g, '0'); if (od.dataset.s !== sh) { od.dataset.s = sh; od.innerHTML = s.split('').map(function (c) { return /\d/.test(c) ? '<span>' + '0123456789'.split('').map(function (d) { return '<i>' + d + '</i>'; }).join('') + '</span>' : '<b style="font-weight:inherit">' + (c === ' ' ? '&nbsp;' : c) + '</b>'; }).join(''); void od.offsetWidth; }
+    var dg = s.replace(/\D/g, ''); $$('span', od).forEach(function (e, i) { e.style.transform = 'translateY(' + -1.15 * dg[i] + 'em)'; });
+    $('#x-ro').textContent = many ? '50+' : n; $('#x-sd').textContent = s; $('#x-cap').textContent = many ? 'for more than 50 locations' : n > 1 ? 'a month for ' + n + ' locations, ₹1,200 each' : 'per location, per month';
+    rg.setAttribute('aria-valuetext', (many ? 'More than 50' : n) + (n > 1 ? ' locations' : ' location')); pi.forEach(function (d, i) { d.classList.toggle('on', i < n); });
+    var go = $('#x-go'); go.textContent = many ? 'Talk to sales' : 'Get started'; go.dataset.sales = many ? 'custom' : 'start';
+  };
+  rg.addEventListener('input', price); price();
+
+  var globe = function (cv, n, f, col) { var D = Dots(cv, n), rs = function () { D.size(); D.keys = [[0, 0, spheres(n, [f(D.W, D.H)], col, 2.2)]]; }; rs(); watch(cv, function (T) { D.draw(0, T); }, rs); return D; };
+  globe($('.x-with canvas'), 420, function (W, H) { return [W * .82, H * .24, Math.min(W * .34, 170)]; }, function (k, i) { return rnd(i, 11) > .14 ? 2 : 10; });
+
+  /* ---------- free analysis: the globe on the left takes the name you type ---------- */
+  var f1 = $('#x-f1'), f2 = $('#x-f2'), f3 = $('#x-f3'), hd = $('#h-cta'), dd = $('#x-d'), nm = $('#x-nm');
+  globe($('.x-cb canvas'), 420, function (W, H) { var r = Math.min(W * .28, innerWidth <= 900 ? 62 : 110); return [W / 2, H - r - (innerWidth <= 900 ? 66 : 96), r]; }, function (k, i) { return rnd(i, 11) > .14 ? 5 : 10; });
+  var first = function (v) { return v.trim().split(/\s+/)[0]; };
+  f1.addEventListener('input', function () { nm.textContent = [f1.business.value.trim(), f1.city.value.trim()].filter(Boolean).join(', '); });
+  var form = function (n) { f1.hidden = n !== 1; f2.hidden = n !== 2; f3.hidden = n !== 3; hd.textContent = n === 1 ? 'Get a free analysis of your business.' : n === 2 ? 'Where should we send it?' : 'Thank you, ' + first(f2.person.value) + '.'; dd.textContent = n === 1 ? 'See where you lose customers and what to fix first.' : n === 2 ? 'We’ll send your free analysis on WhatsApp.' : 'We’ll read the Google reviews of ' + f1.business.value.trim() + ' and send what we find to ' + f2.phone.value.trim() + ' on WhatsApp.'; if (n === 3) hd.focus({ preventScroll: true }); else $('input', n === 1 ? f1 : f2).focus({ preventScroll: true }); };
+  f1.addEventListener('submit', function (e) { e.preventDefault(); form(2); }); f2.addEventListener('submit', function (e) { e.preventDefault(); form(3); }); $('#x-fb').addEventListener('click', function () { form(1); });
+
+  var dlg = $('#sales'), df = $('#x-df');
+  $$('[data-sales]').forEach(function (b) { b.addEventListener('click', function () { var c = b.dataset.sales === 'custom'; $('#x-dt').textContent = c ? 'Let’s price it for your group.' : 'Let’s get you started.'; $('#x-dd').textContent = c ? 'Our team will call with a price for your group.' : 'Our team will call and set everything up with you.'; df.hidden = false; df.style.display = ''; $('.done', dlg).hidden = true; if (b.id === 'x-go') df.places.value = +rg.value > 50 ? '' : rg.value; dlg.showModal(); }); });
+  $('.x-x', dlg).addEventListener('click', function () { dlg.close(); }); dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  df.addEventListener('submit', function (e) { e.preventDefault(); $('#x-dt').textContent = 'Thank you, ' + first(df.person.value) + '.'; $('#x-dd').textContent = 'Our team will call you on ' + df.phone.value.trim() + ' about ' + df.business.value.trim() + ', ' + df.city.value.trim() + '.'; df.style.display = 'none'; $('.done', dlg).hidden = false; });
+
+  /* sizes: again when the window changes width, and once the fonts have arrived */
+  var all = function () { jobs.forEach(function (j) { if (j.resize) j.resize(); }); layH(); scroll(); }, rt, ww = innerWidth, wh = innerHeight;
+  addEventListener('resize', function () { if (innerWidth === ww && Math.abs(innerHeight - wh) < 130) return; ww = innerWidth; wh = innerHeight; clearTimeout(rt); rt = setTimeout(all, 150); });      // a phone's address bar sliding away is not a new size
+  layH(); scroll();
+  if (document.fonts) Promise.all([document.fonts.load('700 100px Outfit', '₹10 lakh+ Cr'), document.fonts.load('500 16px Outfit')]).then(all, function () {});
+  addEventListener('load', all);
 })();
 </script>
 </body>
