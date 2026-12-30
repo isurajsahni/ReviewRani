@@ -1122,10 +1122,27 @@ section[hidden], .seam-wrap[hidden] { display: none !important; }
 .x-tiltin { width: 100%; perspective: 1400px; }
 .x-tiltin .shot { padding-bottom: clamp(40px, 5vw, 70px); }
 .x-tiltin .thumb, .x-tiltin iframe { transform: rotateX(calc((1 - var(--p, 1)) * 26deg)) scale(calc(.86 + var(--p, 1) * .14)); transform-origin: 50% 100%; will-change: transform; }
+.x-hero { background: radial-gradient(46% 420px at 18% 90px, rgba(143, 180, 232, .34), transparent), radial-gradient(42% 440px at 84% 150px, rgba(45, 212, 191, .2), transparent), radial-gradient(40% 380px at 52% 470px, rgba(255, 210, 122, .2), transparent), #fff; }
+.x-hero h1 { font-size: clamp(46px, 7.2vw, 104px); line-height: 1; letter-spacing: -.035em; }
+.x-hero .sub { max-width: 34em; text-wrap: balance; }
+.x-hero mark { white-space: nowrap; color: var(--ink); font-weight: 500; background: linear-gradient(#ffd27a, #ffd27a) 0 100% / 100% .34em no-repeat; }
+.x-hc { position: absolute; left: 0; top: 84px; width: 100%; height: 736px; pointer-events: none; }
 .x-float { position: absolute; inset: 0; pointer-events: none; }
-.x-float span { position: absolute; padding: 10px 16px; border-radius: 30px; background: #fff; color: var(--text); font-size: 14px; white-space: nowrap; box-shadow: var(--shadow-sm), 0 0 0 1px rgba(29, 62, 99, .06); will-change: transform; }
-.x-float .hot { background: #ffd27a; color: #4a3200; font-weight: 600; }
-@media (max-width: 1180px) { .x-float { display: none; } }
+.x-float > span { position: absolute; display: grid; gap: 3px; padding: 12px 18px 13px; border-radius: 6px 20px 20px; background: rgba(255, 255, 255, .92); color: var(--ink); font-size: 14.5px; line-height: 1.3; white-space: nowrap; text-align: left; box-shadow: var(--shadow-sm), 0 0 0 1px rgba(29, 62, 99, .06); will-change: transform; }
+.x-float > .r { border-radius: 20px 6px 20px 20px; }
+.x-float i { font-style: normal; font-size: 12px; letter-spacing: 2px; color: var(--gold); } .x-float i u { color: #ccd2e0; text-decoration: none; }
+.x-float .hot { background: #ffd27a; color: #4a3200; font-weight: 600; box-shadow: 0 20px 44px -16px rgba(246, 184, 60, .9); } .x-float .hot i { color: #8a5a00; } .x-float .hot i u { color: rgba(74, 50, 0, .25); }
+@media (max-width: 1279px) { .x-float, .x-hc { display: none; } }
+/* the play button sits on the video's top edge, clear of the title in the picture */
+.x-hero .shot { margin-top: clamp(40px, 5vw, 64px); }
+.x-hero .thumb { overflow: visible; } .x-hero .thumb img { border-radius: 18px; } .x-hero .thumb:hover img { transform: none; }
+.x-play { position: absolute; z-index: 3; left: 50%; top: 0; translate: -50% -50%; display: inline-flex; align-items: center; gap: 12px; padding: 7px 24px 7px 7px; border-radius: 40px; background: #fff; color: var(--ink); font: 600 16px/1 var(--font); white-space: nowrap; box-shadow: 0 18px 40px -14px rgba(20, 48, 79, .6), 0 0 0 1px rgba(29, 62, 99, .08); transition: scale .3s var(--ease); }
+.thumb:hover .x-play { scale: 1.06; }
+.x-play i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--g-d); } .x-play i::before { content: ""; margin-left: 3px; border-left: 13px solid #fff; border-block: 8px solid transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .x-hero mark { background-size: 0 .34em; transition: background-size .7s var(--ease) 1s; } .js .x-hero mark:nth-of-type(2) { transition-delay: 1.5s; } .js .x-hero mark:nth-of-type(3) { transition-delay: 2s; } .js .x-hero .sub.in mark { background-size: 100% .34em; }
+  .x-play i { animation: x-pl 2.4s ease-out infinite; } @keyframes x-pl { 0% { box-shadow: 0 0 0 0 rgba(47, 99, 184, .5); } 70%, 100% { box-shadow: 0 0 0 16px rgba(47, 99, 184, 0); } }
+}
 .x-mq { display: grid; gap: 12px; padding-bottom: clamp(30px, 5vw, 60px); overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
 .x-mq div { display: flex; gap: 12px; width: max-content; will-change: transform; }
 .x-mq span { padding: 9px 16px; border-radius: 30px; background: var(--soft); font-size: 15px; white-space: nowrap; }
@@ -1283,8 +1300,24 @@ section[hidden], .seam-wrap[hidden] { display: none !important; }
 .x-and { position: absolute; z-index: 2; left: 53.5%; top: 50%; width: 64px; height: 64px; margin: -32px; display: grid; place-items: center; border-radius: 50%; background: #ffd27a; color: #3d2a00; font: 500 34px/1 var(--font); box-shadow: 0 0 0 8px #fff; }
 
 /* analysis form */
-.x-cb .copy { min-height: 580px; grid-template-rows: auto auto auto 1fr; } .x-cb .copy canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; } .x-nm { align-self: end; justify-self: center; margin-top: auto; padding-top: 180px; color: #fff; font-size: 20px; font-weight: 600; text-align: center; overflow-wrap: anywhere; } .x-cb h2:focus { outline: 0; }
-.x-fm { display: grid; align-content: center; padding: clamp(24px, 4vw, 52px); } .x-fm form, .x-dlg form { display: grid; gap: 18px; } .x-fm form[hidden] { display: none; } .x-fm small { color: #6c7288; font-size: 14px; } .x-fm small button { margin-right: 10px; padding: 8px 12px; border: 0; border-radius: 20px; background: var(--soft); color: var(--ink); font: 600 14px var(--font); cursor: pointer; }
+.x-end { padding-block: clamp(56px, 7vw, 96px) clamp(48px, 6vw, 80px); background: radial-gradient(50% 60% at 82% 30%, rgba(143, 180, 232, .28), transparent), var(--soft); }
+.x-cb.cbox { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 12px; border-radius: 40px; }
+.x-cb .copy { min-height: 600px; padding: clamp(26px, 3.6vw, 52px); border-radius: 30px; grid-template-rows: auto auto auto 1fr; } .x-cb .copy canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; } .x-cb h2 { font-size: clamp(32px, 3.7vw, 52px); line-height: 1.06; } .x-cb h2:focus { outline: 0; }
+.x-note { align-self: end; width: min(100%, 390px); margin-top: 28px; border-radius: 6px 22px 22px; overflow: hidden; background: #fff; color: var(--text); box-shadow: 0 30px 60px -24px rgba(10, 26, 46, .7); } .x-note .x-wah { padding-block: 12px; border-bottom: 1px solid var(--line); } .x-note p { padding: 16px 18px 20px; font-size: 16.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.x-note p b { padding: 2px 8px; border-radius: 8px; background: #ffefcc; color: #4a3200; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .3s, color .3s; } .x-note p b.no { background: none; box-shadow: inset 0 0 0 1.5px #c9cedd; color: #5b6480; font-weight: 500; }
+.x-fm { display: grid; align-content: center; gap: 34px; padding: clamp(28px, 4.4vw, 64px); }
+.x-pr { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; color: #6c7288; font-size: 15px; font-weight: 500; } .x-pr li { display: flex; flex: 1; align-items: center; gap: 10px; padding-top: 14px; position: relative; } .x-pr li::before, .x-pr li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 4px; background: var(--line); } .x-pr li::after { background: linear-gradient(90deg, #2f63b8, #17b3a3); transform: scaleX(0); transform-origin: 0 0; transition: transform .6s var(--ease); } .x-pr i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--line); color: var(--ink); font-style: normal; font-size: 13px; font-weight: 600; transition: .3s; }
+.x-pr .on { color: var(--ink); } .x-pr .on::after, .x-pr .ok::after { transform: none; } .x-pr .on i { background: var(--ink); color: #fff; } .x-pr .ok i { background: #0e7f6e; color: #fff; }
+.x-fm form, .x-dlg form { display: grid; gap: 20px; } .x-fm form[hidden], .x-ok[hidden] { display: none; }
+.x-fm .x-in { font-size: 15px; } .x-fm .x-in input { padding: 17px 18px; border-radius: 16px; font-size: 18px; background: #fafbfd; } .x-fm .x-in input:focus { background: #fff; } .x-fm .x-in .bad { border-color: #c0392b; } .x-er { color: #b3341f; font-size: 14px; font-weight: 500; }
+.x-ct2 { display: grid; gap: 12px; } .x-cs { display: flex; flex-wrap: wrap; gap: 8px; } .x-cs button { padding: 9px 15px; border: 1.5px solid var(--line); border-radius: 30px; background: #fff; color: var(--ink); font: 500 14.5px var(--font); cursor: pointer; transition: .2s; } .x-cs button:hover { border-color: var(--sky); transform: translateY(-2px); } .x-cs [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.x-fm .btn { margin-top: 6px; padding: 18px 34px; font-size: 17px; } .x-bt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #x-fb { padding: 12px 16px; border: 0; background: none; color: var(--ink); font: 600 16px var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.x-ok .done { color: #0a5f53; } .x-ok { display: grid; justify-items: center; gap: 24px; text-align: center; } .x-ok svg { width: 120px; fill: none; stroke: #0e9f8a; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .x-fm form, .x-ok { animation: x-st .55s var(--ease); } @keyframes x-st { from { opacity: 0; transform: translateX(46px); } }
+  .x-note p b.pop { animation: x-pp .35s cubic-bezier(.3, 1.6, .5, 1); } @keyframes x-pp { 40% { background: #ffd27a; } }
+  .x-ok circle { animation: x-dr .8s ease-out both; } .x-ok path { animation: x-dr .45s ease-out .6s both; } @keyframes x-dr { from { stroke-dashoffset: 1; } }
+}
 .x-rl { display: flex; flex-wrap: wrap; gap: 8px; } .x-rl label { position: relative; cursor: pointer; } .x-rl input { position: absolute; inset: 0; opacity: 0; margin: 0; } .x-rl span { display: block; padding: 11px 16px; border: 1.5px solid var(--line); border-radius: 30px; font-size: 15px; } .x-rl input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; } .x-rl input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
 .x-dlg { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: clamp(24px, 4vw, 40px); border: 0; border-radius: 28px; color: var(--text); box-shadow: 0 40px 100px -20px rgba(20, 48, 79, .6); } .x-dlg::backdrop { background: rgba(20, 48, 79, .6); backdrop-filter: blur(6px); } .x-dlg h2 { font-size: 32px; padding-right: 40px; } .x-dlg > p { margin: 8px 0 20px; } .x-x { position: absolute; right: 18px; top: 18px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); font: 400 26px/1 var(--font); cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { .x-dlg[open] { animation: x-dl .5s var(--ease); } @keyframes x-dl { from { opacity: 0; transform: translateY(40px) scale(.94); } } }
@@ -1301,7 +1334,7 @@ section[hidden], .seam-wrap[hidden] { display: none !important; }
   .x-cause li { grid-template-columns: minmax(0, 1fr); gap: 0; justify-items: center; } .x-cause li > b, .x-cause li > div { width: 100%; text-align: center; } .x-cause li > i { width: 3px; height: 26px; transform-origin: 50% 0; transform: scaleY(clamp(0, calc(var(--q, 1) * 2.5 - .9), 1)); background: linear-gradient(#ffd27a, #6fe0c0); }
   .x-p1, .x-pg { grid-template-columns: minmax(0, 1fr); } .x-pc { text-align: center; justify-items: center; } .x-pc .tag { justify-self: center; } .x-six { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .x-climb > div { margin-inline: auto; text-align: center; }
   .x-and { position: relative; left: auto; top: auto; margin: -44px auto; } .x-with { justify-items: center; text-align: center; padding-block: 70px 50px; } .x-own .btn { justify-self: center; }
-  .x-cb.cbox { grid-template-columns: minmax(0, 1fr); } .x-cb .copy { min-height: 0; } .x-nm { padding-top: 130px; }
+  .x-cb.cbox { grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: 32px; } .x-cb .copy { min-height: 0; border-radius: 25px; } .x-cb .copy:has(#x-note[hidden]) { min-height: 380px; } .x-fm { padding: 28px 20px 32px; gap: 26px; } .x-pr { font-size: 14px; } .x-fm .btn { justify-self: center; } .x-bt { justify-content: center; }
   .x-t1 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .x-t1 button { height: 118px; font-size: 13px; } .x-t2 { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 460px; } .x-is { padding: 18px; gap: 6px; } .x-th > * { font-size: 17px; }
 }
 @media (max-width: 700px) {
@@ -1353,10 +1386,11 @@ section[hidden], .seam-wrap[hidden] { display: none !important; }
 
 <!-- 1 · HERO -->
 <section class="hero x-hero" id="hero-sec" aria-labelledby="h-hero">
+  <canvas class="x-hc" aria-hidden="true"></canvas>
   <div class="x-float" id="x-float" aria-hidden="true"></div>
   <div class="wrap">
     <h1 id="h-hero" class="x-split">Win back <span class="gt">lost revenue</span></h1>
-    <p class="sub" data-rv style="--d:.35s">Find where you lose customers, what to fix first and where competitors beat you.</p>
+    <p class="sub" data-rv style="--d:.35s">Find <mark>where you lose customers</mark>, <mark>what to fix first</mark> and <mark>where competitors beat you</mark>.</p>
     <div class="btns" data-rv style="--d:.5s">
       <a class="btn" href="#contact" data-mag>Get a free analysis <span class="ar">→</span></a>
       <button class="btn ghost" type="button" data-sales="start" data-mag>Get started</button>
@@ -1365,7 +1399,7 @@ section[hidden], .seam-wrap[hidden] { display: none !important; }
       <div class="shot" data-rv style="--d:.6s">
         <button class="thumb" type="button" data-video aria-label="Watch the ReviewRani intro video">
           <img src="v2-img/intro-thumb.jpg" width="1280" height="720" alt="" fetchpriority="high">
-          <span class="play" aria-hidden="true"><i></i></span>
+          <span class="x-play" aria-hidden="true"><i></i>Watch the video</span>
         </button>
       </div>
     </div>
@@ -2208,27 +2242,32 @@ section[hidden], .seam-wrap[hidden] { display: none !important; }
   </div>
 </section>
 
-<!-- 10 · FREE ANALYSIS -->
-<section class="cta" id="contact" aria-labelledby="h-cta" style="padding-top:clamp(56px,7vw,96px)">
+<!-- 10 · FREE ANALYSIS: the WhatsApp note on the left fills in as the visitor types -->
+<section class="cta x-end" id="contact" aria-labelledby="h-cta">
   <div class="wrap">
     <div class="cbox x-cb" data-rv>
       <div class="copy"><canvas aria-hidden="true"></canvas>
         <span class="eb">You made it to the end.</span>
         <h2 id="h-cta" tabindex="-1">Get a free analysis of your business.</h2>
         <p class="lede" id="x-d">See where you lose customers and what to fix first.</p>
-        <b class="x-nm" id="x-nm" aria-hidden="true"></b>
+        <div class="x-note" id="x-note" aria-hidden="true">
+          <div class="x-wah"><svg><use href="#i-wa"/></svg><span><b>ReviewRani</b>Business account</span></div>
+          <p>We’ll read the Google reviews of <b data-k="biz" data-e="your business"></b> and send what we find to <b data-k="tel" data-e="your number"></b> on WhatsApp.</p>
+        </div>
       </div>
       <div class="card x-fm">
-        <form id="x-f1"><small>Step 1 of 2</small>
-          <label>Business name<input name="business" required autocomplete="organization" maxlength="60"></label>
-          <label>City<input name="city" required autocomplete="address-level2" maxlength="40"></label>
-          <button class="btn" type="submit">Next <span class="ar">→</span></button></form>
-        <form id="x-f2" hidden><small><button type="button" id="x-fb">← Back</button> Step 2 of 2</small>
-          <label>Your name<input name="person" required autocomplete="name" maxlength="60"></label>
-          <label>WhatsApp number<input name="phone" required type="tel" autocomplete="tel" maxlength="18"></label>
+        <ol class="x-pr" id="x-pr" aria-hidden="true"><li class="on"><i>1</i>Your business</li><li><i>2</i>Where to send it</li></ol>
+        <form id="x-f1" novalidate><span class="sr">Step 1 of 2</span>
+          <label class="x-in">Business name<input name="business" required autocomplete="organization" maxlength="60" data-m="Please add your business name."></label>
+          <div class="x-ct2"><label class="x-in">City<input name="city" required autocomplete="address-level2" maxlength="40" data-m="Please add your city."></label>
+            <div class="x-cs" role="group" aria-label="Pick a city"><button type="button">Mumbai</button><button type="button">Delhi</button><button type="button">Bengaluru</button><button type="button">Hyderabad</button><button type="button">Pune</button></div></div>
+          <button class="btn" type="submit" data-mag>Next <span class="ar">→</span></button></form>
+        <form id="x-f2" novalidate hidden><span class="sr">Step 2 of 2</span>
+          <label class="x-in">Your name<input name="person" required autocomplete="name" maxlength="60" data-m="Please add your name."></label>
+          <label class="x-in">WhatsApp number<input name="phone" required type="tel" autocomplete="tel" maxlength="18" data-m="Please add a number with at least 10 digits."></label>
           <fieldset><legend>I manage</legend><div class="x-rl"><label><input type="radio" name="role" value="location"><span>One location</span></label><label><input type="radio" name="role" value="cluster"><span>A cluster</span></label><label><input type="radio" name="role" value="group"><span>The whole group</span></label></div></fieldset>
-          <button class="btn" type="submit">Get my free analysis</button></form>
-        <p class="done" id="x-f3" hidden>This is a design preview, so nothing was sent. On the live site this form reaches the team.</p>
+          <div class="x-bt"><button class="btn" type="submit" data-mag>Get my free analysis</button><button type="button" id="x-fb">Back</button></div></form>
+        <div class="x-ok" id="x-f3" hidden><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" pathLength="1"/><path d="M25 41l11 11 20-23" pathLength="1"/></svg><p class="done">This is a design preview, so nothing was sent. On the live site this form reaches the team.</p></div>
       </div>
     </div>
   </div>
@@ -2844,11 +2883,12 @@ section[hidden], .seam-wrap[hidden] { display: none !important; }
   var mrow = [].slice.call(mq.children), mv = 0, sy = scrollY;
   watch(mq, function (T, dt) { var v = scrollY - sy; sy = scrollY; mv += R ? 0 : 34 * dt + v * .35; mrow.forEach(function (r, i) { var w = r.scrollWidth / 2 + 6, x = ((mv % w) + w) % w; r.style.transform = 'translateX(' + (i ? x - w : -x).toFixed(1) + 'px) skewX(' + Math.max(-10, Math.min(10, v * -.25)).toFixed(1) + 'deg)'; }); });
 
-  var FL = [[5, 17, 6, .9], [73, 13, 1, .7], [3, 40, 3, .5], [80, 37, 10, .8], [8, 56, 15, .6], [74, 54, 4, .5]];
-  FL.forEach(function (f) { fl.insertAdjacentHTML('beforeend', pill(TXT[f[2]])); });
-  var fs = [].slice.call(fl.children), hx = 0, hy = 0;
-  if (!R) watch(fl, function (T, dt) { var tx = mouse.x < 0 ? 0 : mouse.x / innerWidth - .5, ty = mouse.y < 0 ? 0 : mouse.y / innerHeight - .5; hx += (tx - hx) * dt * 4; hy += (ty - hy) * dt * 4; var p = cl(scrollY / innerHeight); fs.forEach(function (s, i) { var d = FL[i][3], side = FL[i][0] < 50 ? -1 : 1; s.style.transform = 'translate(' + (hx * -70 * d + side * p * 340 * d).toFixed(1) + 'px,' + (hy * -50 * d + Math.sin(T * .8 + i * 1.7) * 9 - p * 160 * d).toFixed(1) + 'px) rotate(' + (side * p * 18 + Math.sin(T * .5 + i) * 1.6).toFixed(2) + 'deg)'; s.style.opacity = 1 - p * 1.1; }); });
-  fs.forEach(function (s, i) { s.style.left = FL[i][0] + '%'; s.style.top = FL[i][1] * innerHeight / 100 + 'px'; });
+  // review cards around the hero: [side, inset from the edge in %, top in px, text, stars, depth]
+  var FL = [['l', 4, 96, 6, 1, 1], ['r', 5, 102, 14, 5, .7], ['l', 2.5, 330, 3, 5, .6], ['r', 3, 322, 4, 2, .9], ['l', 7, 446, 10, 2, .8], ['r', 7, 440, 12, 5, .5]];
+  FL.forEach(function (f) { fl.insertAdjacentHTML('beforeend', '<span class="' + f[0] + (f[4] === 1 ? ' hot' : '') + '" style="' + (f[0] === 'l' ? 'left:' : 'right:') + f[1] + '%;top:' + f[2] + 'px"><i>' + '★'.repeat(f[4]) + '<u>' + '★'.repeat(5 - f[4]) + '</u></i>' + TXT[f[3]] + '</span>'); });
+  var fs = [].slice.call(fl.children), hx = 0, hy = 0, h0 = null;
+  if (!R) watch(fl, function (T, dt) { if (h0 === null) h0 = T; var tx = mouse.x < 0 ? 0 : mouse.x / innerWidth - .5, ty = mouse.y < 0 ? 0 : mouse.y / innerHeight - .5; hx += (tx - hx) * dt * 4; hy += (ty - hy) * dt * 4; var p = cl(scrollY / innerHeight); fs.forEach(function (s, i) { var d = FL[i][5], side = FL[i][0] === 'l' ? -1 : 1, k = out(seg(T - h0, .5 + i * .13, 1.5 + i * .13)); s.style.transform = 'translate(' + (hx * -70 * d + side * p * 340 * d - side * (1 - k) * 260).toFixed(1) + 'px,' + (hy * -50 * d + Math.sin(T * .8 + i * 1.7) * 8 - p * 160 * d + (1 - k) * 70).toFixed(1) + 'px) rotate(' + (side * (p * 18 + 2) + Math.sin(T * .5 + i) * 1.4).toFixed(2) + 'deg) scale(' + (.6 + .4 * k).toFixed(3) + ')'; s.style.opacity = k * cl(1 - p * 1.1); }); });
+  (function () { var cv = $('.x-hc'), D = Dots(cv, 460), rs = function () { D.size(); D.keys = [[0, 0, halo(460, D.W / 2, 200, Math.min(D.W * .43, 760), 240, function (i) { return rnd(i, 11) > .06 ? [0, 2, 3][i % 3] : 1; })]]; }; rs(); watch(cv, function (T) { if (D.W) D.draw(0, T); }, rs); })();
 
   var layH = function () { if (wide.matches && !R) { run = Math.max(0, ht.scrollWidth - innerWidth); hz.style.height = 'calc(100vh + ' + run + 'px)'; } else { run = 0; hz.style.height = ''; ht.style.transform = ''; } };
   var count = function (b) { var n = +b.dataset.n, t0 = performance.now(); (function f(t) { var k = out(cl((t - t0) / 1100)); b.textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(f); })(t0); };
@@ -2933,16 +2973,31 @@ section[hidden], .seam-wrap[hidden] { display: none !important; }
   };
   rg.addEventListener('input', price); price();
 
-  var globe = function (cv, n, f, col) { var D = Dots(cv, n), rs = function () { D.size(); D.keys = [[0, 0, spheres(n, [f(D.W, D.H)], col, 2.2)]]; }; rs(); watch(cv, function (T) { D.draw(0, T); }, rs); return D; };
+  var globe = function (cv, n, f, col) { var D = Dots(cv, n), rs = function () { D.size(); D.keys = [[0, 0, spheres(n, [f(D.W, D.H)], col, 2.2)]]; }; rs(); if (window.ResizeObserver) new ResizeObserver(function () { if (cv.offsetHeight !== D.H || cv.offsetWidth !== D.W) rs(); }).observe(cv); watch(cv, function (T) { D.draw(0, T); }, rs); return D; };
   globe($('.x-with canvas'), 420, function (W, H) { return [W * .82, H * .24, Math.min(W * .34, 170)]; }, function (k, i) { return rnd(i, 11) > .14 ? 2 : 10; });
 
-  /* ---------- free analysis: the globe on the left takes the name you type ---------- */
-  var f1 = $('#x-f1'), f2 = $('#x-f2'), f3 = $('#x-f3'), hd = $('#h-cta'), dd = $('#x-d'), nm = $('#x-nm');
-  globe($('.x-cb canvas'), 420, function (W, H) { var r = Math.min(W * .28, innerWidth <= 900 ? 62 : 110); return [W / 2, H - r - (innerWidth <= 900 ? 66 : 96), r]; }, function (k, i) { return rnd(i, 11) > .14 ? 5 : 10; });
+  /* ---------- free analysis: the note on the left writes itself as you type ---------- */
+  var f1 = $('#x-f1'), f2 = $('#x-f2'), f3 = $('#x-f3'), hd = $('#h-cta'), dd = $('#x-d'), slots = $$('#x-note [data-k]'), pr = $$('#x-pr li');
+  globe($('.x-cb canvas'), 520, function (W, H) { var s = innerWidth <= 900; return [W * (s ? .88 : .86), H * (s ? .92 : .86), s ? Math.min(120, H * .4) : Math.min(W * .4, H * .34)]; }, function (k, i) { return rnd(i, 11) > .14 ? 5 : 10; });
   var first = function (v) { return v.trim().split(/\s+/)[0]; };
-  f1.addEventListener('input', function () { nm.textContent = [f1.business.value.trim(), f1.city.value.trim()].filter(Boolean).join(', '); });
-  var form = function (n) { f1.hidden = n !== 1; f2.hidden = n !== 2; f3.hidden = n !== 3; hd.textContent = n === 1 ? 'Get a free analysis of your business.' : n === 2 ? 'Where should we send it?' : 'Thank you, ' + first(f2.person.value) + '.'; dd.textContent = n === 1 ? 'See where you lose customers and what to fix first.' : n === 2 ? 'We’ll send your free analysis on WhatsApp.' : 'We’ll read the Google reviews of ' + f1.business.value.trim() + ' and send what we find to ' + f2.phone.value.trim() + ' on WhatsApp.'; if (n === 3) hd.focus({ preventScroll: true }); else $('input', n === 1 ? f1 : f2).focus({ preventScroll: true }); };
-  f1.addEventListener('submit', function (e) { e.preventDefault(); form(2); }); f2.addEventListener('submit', function (e) { e.preventDefault(); form(3); }); $('#x-fb').addEventListener('click', function () { form(1); });
+  var note = function () { var v = { biz: [f1.business.value.trim(), f1.city.value.trim()].filter(Boolean).join(', '), tel: f2.phone.value.trim() }; slots.forEach(function (b) { var t = v[b.dataset.k], n = t || b.dataset.e; if (b.textContent !== n) { b.textContent = n; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } b.classList.toggle('no', !t); }); };
+  var cities = $$('.x-cs button'), city = function () { cities.forEach(function (c) { c.setAttribute('aria-pressed', c.textContent === f1.city.value.trim()); }); };
+  cities.forEach(function (c) { c.addEventListener('click', function () { f1.city.value = c.textContent; fault(f1.city, true); city(); note(); }); });
+  // says what is missing under the field itself
+  function fault(el, quiet) {
+    var ok = el.name === 'phone' ? el.value.replace(/\D/g, '').length >= 10 : !!el.value.trim(), m = document.getElementById('x-e-' + el.name); if (quiet && !ok) return ok;
+    el.classList.toggle('bad', !ok); if (ok) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); if (m) m.remove(); return true; }
+    el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'x-e-' + el.name); if (!m) { m = document.createElement('span'); m.className = 'x-er'; m.id = 'x-e-' + el.name; m.textContent = el.dataset.m; el.parentNode.append(m); } return false;
+  }
+  var check = function (f) { var bad = $$('input[data-m]', f).filter(function (i) { return !fault(i); }); if (bad.length) bad[0].focus(); return !bad.length; };
+  [f1, f2].forEach(function (f) { f.addEventListener('input', function (e) { if (e.target.classList && e.target.classList.contains('bad')) fault(e.target, true); note(); city(); }); });
+  var form = function (n) {
+    f1.hidden = n !== 1; f2.hidden = n !== 2; f3.hidden = n !== 3; pr.forEach(function (l, i) { l.className = i + 1 < n ? 'ok' : i + 1 === n ? 'on' : ''; l.firstChild.textContent = i + 1 < n ? '✓' : i + 1; });
+    hd.textContent = n === 1 ? 'Get a free analysis of your business.' : n === 2 ? 'Where should we send it?' : 'Thank you, ' + first(f2.person.value) + '.'; dd.textContent = n === 1 ? 'See where you lose customers and what to fix first.' : n === 2 ? 'We’ll send your free analysis on WhatsApp.' : 'We’ll read the Google reviews of ' + f1.business.value.trim() + ' and send what we find to ' + f2.phone.value.trim() + ' on WhatsApp.';
+    $('#x-note').hidden = n === 3; if (n === 3) hd.focus({ preventScroll: true }); else $('input', n === 1 ? f1 : f2).focus({ preventScroll: true });
+  };
+  f1.addEventListener('submit', function (e) { e.preventDefault(); if (check(f1)) form(2); }); f2.addEventListener('submit', function (e) { e.preventDefault(); if (check(f2)) form(3); }); $('#x-fb').addEventListener('click', function () { form(1); });
+  note(); city();
 
   var dlg = $('#sales'), df = $('#x-df');
   $$('[data-sales]').forEach(function (b) { b.addEventListener('click', function () { var c = b.dataset.sales === 'custom'; $('#x-dt').textContent = c ? 'Let’s price it for your group.' : 'Let’s get you started.'; $('#x-dd').textContent = c ? 'Our team will call with a price for your group.' : 'Our team will call and set everything up with you.'; df.hidden = false; df.style.display = ''; $('.done', dlg).hidden = true; if (b.id === 'x-go') df.places.value = +rg.value > 50 ? '' : rg.value; dlg.showModal(); }); });
